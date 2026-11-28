@@ -31,12 +31,32 @@
   "relic_effects": [
     {
       "id": "GrantGold",
-      "name": "RelicEffectGoldOnTrigger",
+      "name": "RelicEffectAddTrigger",
+      "triggers": [
+      "@GrantGoldTrigger"
+      ]
       "param_source_team": "monsters",
-      "param_trigger": "on_spawn",
-      "param_int": 2
+      "param_bool": true
     }
   ],
+  "character_triggers": [
+  {
+    "id": "GrantGoldTrigger",
+     "trigger": "on_spawn",
+      "effects": [
+        "@GrantGoldTriggerEffect"
+      ],
+      "display_effect_hint_text": true,
+      "hide_visual_and_ignore_silence": true
+    }
+  ],
+  "effects": [
+  {
+    "id": "GrantGoldTriggerEffect",
+    "name": "CardEffectRewardGold",
+    "param_int": 2
+  }
+  ]
   "sprites": [
     {
       "id": "GrantReapplicationIcon",
