@@ -43,7 +43,7 @@
           "count": 3
         }
       ],
-      "param_source_team": "heroes" 
+      "source_team": "heroes" 
     }
   ],
   "sprites": [
