@@ -34,7 +34,7 @@
       "name": "RelicEffectAddTrigger",
       "triggers": [
       "@GrantGoldTrigger"
-      ]
+      ],
       "param_source_team": "monsters",
       "param_bool": true
     }
@@ -56,7 +56,7 @@
     "name": "CardEffectRewardGold",
     "param_int": 2
   }
-  ]
+  ],
   "sprites": [
     {
       "id": "GrantReapplicationIcon",
