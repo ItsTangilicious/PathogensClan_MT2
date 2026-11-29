@@ -46,6 +46,7 @@
     {
       "id": "MitoticConditions",     
       "param_tracked_value": "any_monster_spawned",
+      "source_team": "none",
       "param_entry_duration": "this_turn",
       "param_comparator": [
         "greater_than",
