@@ -1,0 +1,53 @@
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "relics": [
+    {
+      "id": "MycorrhizalNetwork",
+      "type": "collectable",
+      "names": {
+        "english": "Mycorrhizal Network",
+        "chinese": ""
+      },
+      "descriptions": {
+        "english": ".",
+        "chinese": ""
+      },
+      "lore_tooltips": [
+        {
+          "english": ".",
+          "chinese": ""
+        }
+      ],
+      "lore_style": "herzal",
+      "relic_effects": [ "@NetworkAltCost" ],
+      "icon": "@MycorrhizalNetworkArtifactIcon",
+      "icon_small": "@MycorrhizalNetworkArtifactSmallIcon",
+      "extensions": [
+        {
+          "collectable": {
+            "class": "@ClassPathogens",
+            "pools": ["MegaRelicPool" ],
+            "rarity": "uncommon"
+          }
+        }
+      ]
+    }
+  ],
+  "relic_effects": [
+    {
+      "id": "NetworkAltCost",
+     "name": "@RelicEffectPayCardCostWithToxicity",
+      "param_int": 1
+    }
+  ],
+  "sprites": [
+    {
+      "id": "MycorrhizalNetworkArtifactIcon",
+      "path": "textures/relic_art/NetworkArtifact.png"
+    },
+    {
+      "id": "MycorrhizalNetworkArtifactSmallIcon",
+      "path": "textures/relic_art/NetworkHUD.png"
+    }
+  ]
+}

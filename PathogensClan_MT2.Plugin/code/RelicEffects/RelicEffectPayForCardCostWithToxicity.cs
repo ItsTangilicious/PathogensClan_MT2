@@ -8,6 +8,7 @@ using UnityEngine;
 
 namespace PathogensClan_MT2.Plugin
 //based off of RelicEffectPayCardCostWithPyreHealth
+//review relic effects that change other HUDs for help, this isn't changing Toxicity amount when used as of Nov 29th
 {
   public sealed class RelicEffectPayCardCostWithToxicity : RelicEffectBase, IPayCardCostWithoutEmberRelicEffect, IRelicEffect
 {
@@ -38,6 +39,17 @@ namespace PathogensClan_MT2.Plugin
 		{
 			return false;
 		}
+		var container = Railend.GetContainer();
+		var toxicityManager = container.GetInstance<ToxicityManager>();
+		CardStatistics cardStatistics = coreGameManagers.GetCardStatistics();
+		MonsterManager monsterManager = coreGameManagers.GetMonsterManager();
+		RelicManager relicManager = coreGameManagers.GetRelicManager();
+		int cost = cardToPlay.GetCost(cardStatistics, monsterManager, relicManager, roomState);
+		int num = healthCostScale * cost;
+		if (num > toxicityManager.GetCurrentToxicity())
+			{
+				return false;
+			}
 		return true;
 	}
 
@@ -49,16 +61,46 @@ namespace PathogensClan_MT2.Plugin
 		PlayerManager playerManager = coreGameManagers.GetPlayerManager();
 		int cost = cardToPlay.GetCost(cardStatistics, monsterManager, relicManager, roomState);
 		int num = healthCostScale * cost;
-
-    
-    var container = Railend.GetContainer();
-    var toxicityManager = container.GetInstance<ToxicityManager>();
-    if (toxicityManager != null)
-    {
-      yield return toxicityManager.RewardToxicity(-num);
-    }
-	
+		
+	}
+	public bool TestEffect(CardState cardToPlay, RoomState? roomState, CardEffectState cardEffectState, CardEffectParams cardEffectParams, ICoreGameManagers coreGameManagers)
+        {
+        var container = Railend.GetContainer();
+        var toxicityManager = container.GetInstance<ToxicityManager>();
+		CardStatistics cardStatistics = coreGameManagers.GetCardStatistics();
+		MonsterManager monsterManager = coreGameManagers.GetMonsterManager();
+		RelicManager relicManager = coreGameManagers.GetRelicManager();
+		int cost = cardToPlay.GetCost(cardStatistics, monsterManager, relicManager, roomState);
+		int num = healthCostScale * cost;
+            if (toxicityManager == null)
+            {
+                return false;
+            }
+            var toxicityAmount = cardEffectState.GetParamInt();
+            return toxicityManager.GetCurrentToxicity() + num >= 0;
+        }
+	 public IEnumerator ApplyEffect(CardState cardToPlay, RoomState? roomState, bool isCurrentlyAffordable, RelicEffectParams relicEffectParams, ICoreGameManagers coreGameManagers)
+		{
+		var container = Railend.GetContainer();
+		var toxicityManager = container.GetInstance<ToxicityManager>();
+		CardStatistics cardStatistics = coreGameManagers.GetCardStatistics();
+		MonsterManager monsterManager = coreGameManagers.GetMonsterManager();
+		RelicManager relicManager = coreGameManagers.GetRelicManager();
+		int cost = cardToPlay.GetCost(cardStatistics, monsterManager, relicManager, roomState);
+		int num = healthCostScale * cost;
+		var saveManager = coreGameManagers.GetSaveManager();
+            if(saveManager.PreviewMode)
+            {
+                yield break;
+            }
+		  if (toxicityManager != null)
+            {
+                yield return toxicityManager.RewardToxicity(num);
+            }
+            
+            yield break;
 		}
 	}
 }
-}
+
+
