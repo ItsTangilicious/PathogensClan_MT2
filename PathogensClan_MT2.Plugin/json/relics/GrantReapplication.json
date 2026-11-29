@@ -8,7 +8,7 @@
         "english": "Grant Reapplication"
       },
       "descriptions": {
-        "english": "Friendly units gain [effect0.power][coin] on [summon]."
+        "english": "Every 2 units you summon this battle, gain [effect0.power][coin]."
       },
       "lore_style": "herzal",
       "relic_effects": [ "@GrantGold" ],
@@ -28,13 +28,26 @@
   "relic_effects": [
     {
       "id": "GrantGold",
-     "name": "RelicEffectGoldOnTrigger",
-            "param_int": 2,
-            "param_trigger": "on_spawn",
-            "source_team": "monsters"
+      "name": "RelicEffectGoldOnTrigger",
+      "param_int": 5,
+      "param_trigger": "on_spawn",
+      "source_team": "monsters",
+      "conditions": ["@GrantGoldConditions"]
     }
   ],
-
+"relic_effect_conditions": [
+    {
+      "id": "GrantGoldConditions",
+      "param_tracked_value": "any_monster_spawned",
+      "param_entry_duration": "this_battle",
+      "param_comparator": [
+        "greater_than",
+        "equal"
+      ],
+      "param_int": 2,
+      "allow_multiple_triggers_per_duration": true
+    }
+  ],
   "sprites": [
     {
       "id": "GrantReapplicationIcon",

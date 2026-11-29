@@ -36,9 +36,12 @@
   "relic_effects": [
     {
       "id": "MitoticCard",
-      "name": "RelicEffectAddBattleCardToHand",
+      "name": "RelicEffectAddBattleCardToHandOnUnitTrigger",
       "param_card_pool": "@VirionPool",
-      "param_upgrade": "@MitoticUpgrades",      
+      "param_upgrade": "@MitoticUpgrades",
+      "param_trigger": "on_spawn",   
+      "source_team": "monsters",
+      "param_int": 1,   
       "conditions": ["@MitoticConditions"]
     }
   ],
@@ -46,7 +49,6 @@
     {
       "id": "MitoticConditions",     
       "param_tracked_value": "any_monster_spawned",
-      "source_team": "none",
       "param_entry_duration": "this_turn",
       "param_comparator": [
         "greater_than",
