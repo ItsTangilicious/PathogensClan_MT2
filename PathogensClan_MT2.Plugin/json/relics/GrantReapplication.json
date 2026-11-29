@@ -10,9 +10,6 @@
       "descriptions": {
         "english": "Friendly units gain [effect0.power][coin] on [summon]."
       },
-       "relic_activated_texts": {
-        "english": "+2[coin]"
-      },
       "lore_style": "herzal",
       "relic_effects": [ "@GrantGold" ],
       "icon": "@GrantReapplicationIcon",
@@ -31,32 +28,13 @@
   "relic_effects": [
     {
       "id": "GrantGold",
-      "name": "RelicEffectAddTrigger",
-      "triggers": [
-      "@GrantGoldTrigger"
-      ],
-      "param_source_team": "monsters",
-      "param_bool": true
+     "name": "RelicEffectGoldOnTrigger",
+            "param_int": 2,
+            "param_trigger": "on_spawn",
+            "source_team": "monsters"
     }
   ],
-  "character_triggers": [
-  {
-    "id": "GrantGoldTrigger",
-     "trigger": "on_spawn",
-      "effects": [
-        "@GrantGoldTriggerEffect"
-      ],
-      "display_effect_hint_text": true,
-      "hide_visual_and_ignore_silence": true
-    }
-  ],
-  "effects": [
-  {
-    "id": "GrantGoldTriggerEffect",
-    "name": "CardEffectRewardGold",
-    "param_int": 2
-  }
-  ],
+
   "sprites": [
     {
       "id": "GrantReapplicationIcon",
