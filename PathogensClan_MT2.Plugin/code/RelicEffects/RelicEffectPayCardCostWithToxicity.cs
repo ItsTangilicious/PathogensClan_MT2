@@ -10,7 +10,7 @@ namespace PathogensClan_MT2.Plugin
 //based off of RelicEffectPayCardCostWithPyreHealth
 //review relic effects that change other HUDs for help, this isn't changing Toxicity amount when used as of Nov 29th
 {
-  public sealed class RelicEffectPayCardCostWithToxicity : RelicEffectBase, IPayCardCostWithToxicityRelicEffect, IRelicEffect
+  public sealed class RelicEffectPayCardCostWithToxicity : RelicEffectBase, IPayCardCostWithoutEmberRelicEffect, IRelicEffect
 {
 	private int healthCostScale;
 
@@ -62,7 +62,7 @@ namespace PathogensClan_MT2.Plugin
 		int cost = cardToPlay.GetCost(cardStatistics, monsterManager, relicManager, roomState);
 		var container = Railend.GetContainer();
 		var toxicityManager = container.GetInstance<ToxicityManager>();
-		toxicityManager.RewardToxicity(healthCostScale * cost);
+		toxicityManager.RewardToxicity(healthCostScale);
 	}
 
 	}
