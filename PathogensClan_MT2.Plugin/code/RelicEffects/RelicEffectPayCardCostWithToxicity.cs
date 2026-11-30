@@ -19,7 +19,7 @@ namespace PathogensClan_MT2.Plugin
 		return new PropDescriptions { [RelicEffectFieldNames.ParamInt.GetFieldName()] = new PropDescription("Health for Energy Cost Scale", "e.g. Scale=3 means if it costs 1 Ember, it takes 3 Pyre Health") };
 	}
 
-	public override void Initialize(RelicState relicState, RelicData relicData, RelicEffectData relicEffectData)
+	public override void Initialize(RelicState relicState, RelicData relicData, RelicEffectData relicEffectData )
 	{
 		base.Initialize(relicState, relicData, relicEffectData);
 		healthCostScale = relicEffectData.GetParamInt();
@@ -60,46 +60,11 @@ namespace PathogensClan_MT2.Plugin
 		RelicManager relicManager = coreGameManagers.GetRelicManager();
 		PlayerManager playerManager = coreGameManagers.GetPlayerManager();
 		int cost = cardToPlay.GetCost(cardStatistics, monsterManager, relicManager, roomState);
-		int num = healthCostScale * cost;
-		
-	}
-	public bool TestEffect(CardState cardToPlay, RoomState? roomState, CardEffectState cardEffectState, CardEffectParams cardEffectParams, ICoreGameManagers coreGameManagers)
-        {
-        var container = Railend.GetContainer();
-        var toxicityManager = container.GetInstance<ToxicityManager>();
-		CardStatistics cardStatistics = coreGameManagers.GetCardStatistics();
-		MonsterManager monsterManager = coreGameManagers.GetMonsterManager();
-		RelicManager relicManager = coreGameManagers.GetRelicManager();
-		int cost = cardToPlay.GetCost(cardStatistics, monsterManager, relicManager, roomState);
-		int num = healthCostScale * cost;
-            if (toxicityManager == null)
-            {
-                return false;
-            }
-            var toxicityAmount = cardEffectState.GetParamInt();
-            return toxicityManager.GetCurrentToxicity() + num >= 0;
-        }
-	 public IEnumerator ApplyEffect(CardState cardToPlay, RoomState? roomState, bool isCurrentlyAffordable, RelicEffectParams relicEffectParams, ICoreGameManagers coreGameManagers)
-		{
 		var container = Railend.GetContainer();
 		var toxicityManager = container.GetInstance<ToxicityManager>();
-		CardStatistics cardStatistics = coreGameManagers.GetCardStatistics();
-		MonsterManager monsterManager = coreGameManagers.GetMonsterManager();
-		RelicManager relicManager = coreGameManagers.GetRelicManager();
-		int cost = cardToPlay.GetCost(cardStatistics, monsterManager, relicManager, roomState);
-		int num = healthCostScale * cost;
-		var saveManager = coreGameManagers.GetSaveManager();
-            if(saveManager.PreviewMode)
-            {
-                yield break;
-            }
-		  if (toxicityManager != null)
-            {
-                yield return toxicityManager.RewardToxicity(num);
-            }
-            
-            yield break;
-		}
+		toxicityManager.RewardToxicity(healthCostScale * cost);
+	}
+
 	}
 }
 
