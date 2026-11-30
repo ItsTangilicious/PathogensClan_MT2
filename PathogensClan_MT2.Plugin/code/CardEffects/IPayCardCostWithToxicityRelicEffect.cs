@@ -1,3 +1,7 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Text;
+
 namespace PathogensClan_MT2.Plugin
 {
 public interface IPayCardCostWithToxicityRelicEffect : IRelicEffect
