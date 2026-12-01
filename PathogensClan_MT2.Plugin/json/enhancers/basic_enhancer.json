@@ -2,23 +2,27 @@
   "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
   "relics": [
     {
-      "id": "Basicstone",
+      "id": "Virulencestone",
       "type": "enhancer",
       "names": {
-        "english": "Basicstone",
-        "chinese": "示例石"
+        "english": "Virulencestone",
+        "chinese": "."
       },
       "descriptions": {
-        "english": "Upgrade a unit with +[effect0.upgrade.bonusdamage][attack] +[effect0.upgrade.bonushp][health] and [effect0.upgrade.bonussize][capacity].",
-        "chinese": "升级一个单位，使其获得 +[effect0.upgrade.bonusdamage][attack]，+[effect0.upgrade.bonushp][health]，[effect0.upgrade.bonussize][capacity]。"
+        "english": "Upgrade a unit with [rally]: Gain +[effect0.upgrade.charactertrigger0.effect0.upgrade.bonusdamage][attack].",
+        "chinese": "."
       },
-      "relic_effects": [ "@BasicstoneEnhancer" ],
-      "icon": "@BasicstoneIcon",
+      "relic_effects": [ "@VirulencestoneEnhancer" ],
+      "icon": "@VirulencestoneIcon",
       "extensions": [
         {
           "enhancer": {
             "class": "@ClassPathogens",
-            "pools": ["UnitUpgradePoolCommon"],
+            "pools": [
+              "UnitUpgradePoolCommon",
+              "DraftUpgradePool",          
+              "MalickaDraftUpgradePool"
+            ],
             "rarity": "common"
           }
         }
@@ -27,32 +31,54 @@
   ],
   "relic_effects": [
     {
-      "id": "BasicstoneEnhancer",
+      "id": "VirulencestoneEnhancer",
       "name": "RelicEffectCardUpgrade",
       "param_card_type": "monster",
-      "param_upgrade": "@BasicstoneUpgrade"
+      "param_upgrade": "@VirulencestoneUpgrade"
     }
   ],
   "upgrades": [
     {
-      "id": "BasicstoneUpgrade",
+      "id": "VirulencestoneUpgrade",
       "titles": {
-        "english": "Basicstone",
-        "chinese": "示例石"
+        "english": "Virulencestone",
+        "chinese": "."
       },
       "descriptions": {
-        "english": "+[bonusdamage][attack] +[bonushp][health] and [bonussize][capacity].",
-        "chinese": "获得 +[bonusdamage][attack]，+[bonushp][health]，[bonussize][capacity]。"
+        "english": "Gain '[rally]: Gain +[charactertrigger0.effect0.upgrade.bonusdamage][attack]'",
+        "chinese": "."
       },
-      "icon": "@BasicstoneIcon",
-      "bonus_damage": 20,
-      "bonus_hp": 20,
-      "bonus_size": -1
+      "trigger_upgrades":[
+      "@VirulenceStoneGiveRally"
+      ]
+      "icon": "@VirulencestoneIcon"
+    },
+    {
+      "id": "VirulenceStonePlus6Attack",
+      "bonus_damage": 6
+    }
+  ],
+  "character_triggers": [
+  {
+    "id": "VirulenceStoneGiveRally",
+    "descriptions": {
+    "english": "+[effect0.upgrade.bonusdamage][attack]."
+    },
+    "trigger": "card_monster_played",
+    "effects": ["@VirulenceStoneAttack"]
+  }
+  ],
+  "effects": [
+    {
+      "id": "VirulenceStoneAttack",
+      "name": "CardEffectAddTempCardUpgradeToUnits",
+      "target_mode": "self",
+      "param_upgrade": "@VirulenceStonePlus6Attack"
     }
   ],
   "sprites": [
     {
-      "id": "BasicstoneIcon",
+      "id": "VirulencestoneIcon",
       "path": "textures/icons/Basicstone.png"
     }
   ]
