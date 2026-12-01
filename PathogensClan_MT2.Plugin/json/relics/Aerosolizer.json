@@ -1,0 +1,78 @@
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "relics": [
+    {
+      "id": "Aerosolizer",
+      "type": "collectable",
+      "names": {
+        "english": "Aerosolizer",
+        "chinese": ""
+      },
+      "descriptions": {
+        "english": "When any unit dies, their [PathogensClan_MT2.Plugin_contagion] is spread among enemy units.",
+        "chinese": ""
+      },
+      "lore_tooltips": [
+        {
+          "english": ".",
+          "chinese": ""
+        }
+      ],
+      "lore_style": "herzal",
+      "relic_effects": [ "@AerosolizerContagion" ],
+      "icon": "@AerosolizerArtifactIcon",
+      "icon_small": "@AerosolizerArtifactSmallIcon",
+      "extensions": [
+        {
+          "collectable": {
+            "class": "@ClassPathogens",
+            "pools": ["MegaRelicPool" ],
+            "rarity": "common"
+          }
+        }
+      ]
+    }
+  ],
+  "relic_effects": [
+    {
+      "id": "AerosolizerContagion",
+      "name": "RelicEffectAddTrigger",
+      "triggers": [@AerosolizerExtinguish],
+      "param_source_team": "both",
+      "param_bool": true
+    }
+  ],
+
+  "character_triggers": [
+  {
+    "id": "AerosolizerExtinguish",
+    "trigger": "on_death",
+    "effects": ["@AerosolizerSpread"],
+    "hide_visual_and_ignore_silence": true
+  }
+  ],
+  "effects": [
+  {
+    "id": "AerosolizerSpread",
+    "name": "CardEffectTransferAllStatusEffectsFromUnit",
+    "target_mode": "self",
+    "param_status_effects": [
+      {
+        "status": "@contagion",
+        "count": 1
+      }
+    ],
+    "param_int": 12
+  }
+  ]
+  "sprites": [
+    {
+      "id": "AerosolizerArtifactIcon",
+      "path": "textures/relic_art/AerosolizerArtifact.png"
+    },
+    {
+      "id": "AerosolizerArtifactSmallIcon",
+      "path": "textures/relic_art/AerosolizerHUD.png"
+    }
+  ]
+}
