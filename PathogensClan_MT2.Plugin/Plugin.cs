@@ -99,7 +99,8 @@ namespace PathogensClan_MT2.Plugin
                         "json/rooms/CyanoBloom.json",
                         "json/rooms/ExperimentalCloningChamber.json",
                         // Shop Upgrades (Enhancer)
-                        "json/enhancers/basic_enhancer.json",
+                        "json/enhancers/Virulenceslab.json",
+                        "json/enhancers/Virulencestone.json",
                         // Artifacts
                         "json/relics/Aerosolizer.json",
                         "json/relics/BallofPhlegm.json",
