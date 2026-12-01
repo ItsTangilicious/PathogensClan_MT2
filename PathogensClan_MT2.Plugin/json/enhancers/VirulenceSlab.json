@@ -1,0 +1,83 @@
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "relics": [
+    {
+      "id": "Virulenceslab",
+      "type": "enhancer",
+      "names": {
+        "english": "Virulenceslab",
+        "chinese": "."
+      },
+      "descriptions": {
+        "english": "Upgrade a unit with [rally]: Gain +[effect0.upgrade.charactertrigger0.effect0.upgrade.bonusdamage][attack].",
+        "chinese": "."
+      },
+      "relic_effects": [ "@VirulenceslabEnhancer" ],
+      "icon": "@VirulenceslabIcon",
+      "extensions": [
+        {
+          "enhancer": {
+            "class": "@ClassPathogens",
+            "pools": [
+              "SoulSavior_UnitUpgradePoolCommon"
+            ],
+            "rarity": "common"
+          }
+        }
+      ]
+    }
+  ],
+  "relic_effects": [
+    {
+      "id": "VirulenceslabEnhancer",
+      "name": "RelicEffectCardUpgrade",
+      "param_card_type": "monster",
+      "param_upgrade": "@VirulenceslabUpgrade"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "VirulenceslabUpgrade",
+      "titles": {
+        "english": "Virulenceslab",
+        "chinese": "."
+      },
+      "descriptions": {
+        "english": "Gain '[rally]: Gain +[charactertrigger0.effect0.upgrade.bonusdamage][attack]'",
+        "chinese": "."
+      },
+      "trigger_upgrades":[
+      "@VirulenceslabGiveRally"
+      ]
+      "icon": "@VirulenceslabIcon"
+    },
+    {
+      "id": "VirulenceslabPlus18Attack",
+      "bonus_damage": 18
+    }
+  ],
+  "character_triggers": [
+  {
+    "id": "VirulenceslabGiveRally",
+    "descriptions": {
+    "english": "+[effect0.upgrade.bonusdamage][attack]."
+    },
+    "trigger": "card_monster_played",
+    "effects": ["@VirulenceslabAttack"]
+  }
+  ],
+  "effects": [
+    {
+      "id": "VirulenceslabAttack",
+      "name": "CardEffectAddTempCardUpgradeToUnits",
+      "target_mode": "self",
+      "param_upgrade": "@VirulenceslabPlus18Attack"
+    }
+  ],
+  "sprites": [
+    {
+      "id": "VirulenceslabIcon",
+      "path": "textures/icons/Basicstone.png"
+    }
+  ]
+}
