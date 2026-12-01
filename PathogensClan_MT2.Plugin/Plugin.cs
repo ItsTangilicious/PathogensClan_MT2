@@ -111,7 +111,7 @@ namespace PathogensClan_MT2.Plugin
                         "json/relics/MitoticDivision.json",
                         "json/relics/MycorrhizalNetwork.json",
                         "json/relics/ResearchNotebook.json",
-                        "json/relics/basic_artifact.json",
+                        "json/relics/StarterPathogens.json",
                         // TrackedValues
                         "json/tracked_values/toxicity.json",
                         // StatusEffects
