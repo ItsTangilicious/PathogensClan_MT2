@@ -50,7 +50,7 @@
       },
       "trigger_upgrades":[
       "@VirulenceStoneGiveRally"
-      ]
+      ],
       "icon": "@VirulencestoneIcon"
     },
     {

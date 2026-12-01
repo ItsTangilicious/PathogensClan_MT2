@@ -343,7 +343,7 @@
     {
       "id": "BioAttack3",
       "name": "CardEffectAddTempCardUpgradeToCardsInHand",      
-      "param_upgrade": "@"
+      "param_upgrade": "@BioScaling3"
     }
   ],
   "game_objects": [

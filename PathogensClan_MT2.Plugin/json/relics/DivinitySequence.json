@@ -19,7 +19,7 @@
         }
       ],
       "lore_style": "herzal",
-      "relic_effects": [ "@DivinityRemoveSlot" ],
+      "relic_effects": [ "@DivinityRemoveSlot", "@DivinityChampHarmony" ],
       "icon": "@DivinitySequenceArtifactIcon",
       "icon_small": "@DivinitySequenceArtifactSmallIcon",
       "extensions": [
@@ -36,7 +36,12 @@
   "relic_effects": [
     {
       "id": "DivinityRemoveSlot",
-      "name": "RelicEffectRemoveUnitUpgradeSlot",
+      "name": "RelicEffectRemoveUnitUpgradeSlot"
+    },
+    {
+      "id": "DivinityChampHarmony",
+      "name": "@RelicEffectPathogensChampUpgrade"
+    }
   ],
   "sprites": [
     {
