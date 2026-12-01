@@ -1,0 +1,51 @@
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "relics": [
+    {
+      "id": "DivinitySequence",
+      "type": "collectable",
+      "names": {
+        "english": "Divinity Sequence",
+        "chinese": ""
+      },
+      "descriptions": {
+        "english": "Your Champion can be upgraded, but all units have one fewer upgrade slots.",
+        "chinese": ""
+      },
+      "lore_tooltips": [
+        {
+          "english": ".",
+          "chinese": ""
+        }
+      ],
+      "lore_style": "herzal",
+      "relic_effects": [ "@DivinityRemoveSlot" ],
+      "icon": "@DivinitySequenceArtifactIcon",
+      "icon_small": "@DivinitySequenceArtifactSmallIcon",
+      "extensions": [
+        {
+          "collectable": {
+            "class": "@ClassPathogens",
+            "pools": ["MegaRelicPool" ],
+            "rarity": "common"
+          }
+        }
+      ]
+    }
+  ],
+  "relic_effects": [
+    {
+      "id": "DivinityRemoveSlot",
+      "name": "RelicEffectRemoveUnitUpgradeSlot",
+  ],
+  "sprites": [
+    {
+      "id": "DivinitySequenceArtifactIcon",
+      "path": "textures/relic_art/DivinitySequenceArtifact.png"
+    },
+    {
+      "id": "DivinitySequenceArtifactSmallIcon",
+      "path": "textures/relic_art/DivinitySequenceHUD.png"
+    }
+  ]
+}
