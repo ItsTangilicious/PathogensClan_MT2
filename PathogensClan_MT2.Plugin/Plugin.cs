@@ -93,7 +93,7 @@ namespace PathogensClan_MT2.Plugin
                         "json/units/CryogenicStorage.json",
                         "json/units/RecombinantVirus.json",
                         // Equipment
-                        "json/equipment/basic_equipment.json",
+                        "json/equipment/BoosterShot.json",
                         "json/equipment/viral_procapsid.json",
                         // Rooms
                         "json/rooms/CyanoBloom.json",
