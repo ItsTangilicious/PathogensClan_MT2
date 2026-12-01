@@ -18,7 +18,7 @@
         {
           "collectable": {
             "pools": [ "MegaRelicPool" ],
-            "rarity": "uncommon",
+            "rarity": "common",
             "class": "@ClassPathogens"
           }
         }
