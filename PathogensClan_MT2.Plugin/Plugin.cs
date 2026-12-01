@@ -115,9 +115,7 @@ namespace PathogensClan_MT2.Plugin
                         // TrackedValues
                         "json/tracked_values/toxicity.json",
                         // StatusEffects
-                        "json/status_effects/contagionstatus.json",
-                        "json/status_effects/recoilstatus.json",
-                        "json/status_effects/replicatestatus.json"
+                        "json/status_effects/contagionstatus.json"
                         // Text
                        // "json.text/toxicity.json"
                     );
