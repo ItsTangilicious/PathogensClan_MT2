@@ -105,6 +105,7 @@ namespace PathogensClan_MT2.Plugin
                         "json/relics/Aerosolizer.json",
                         "json/relics/BallofPhlegm.json",
                         "json/relics/BottledTerrarium.json",
+                        "json/relics/DivinitySequence.json",
                         "json/relics/FibroticLungs.json",
                         "json/relics/GrantReapplication.json",
                         "json/relics/HerzalsAnvil.json",
