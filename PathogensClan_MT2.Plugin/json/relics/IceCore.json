@@ -1,0 +1,193 @@
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "IceCoreAbility",
+      "names": {
+        "english": "Melt"
+      },
+      "descriptions": {
+        "english": "Gain +[trait0.power][attack] for each friendly unit spawned during this battle. Remove [stasis]. Removes ability on use."
+      },
+      "card_type": "spell",
+      "rarity": "common",
+      "class": "@ClassPathogens",
+      "effects": ["@IceCoreScaling", "@IceCoreRemoveStasis", "@IceCoreAbilityRemove", "@IceCoreIceBlast"],
+      "traits": ["@IceCoreScalingAttack"],
+      "cooldown": 1,
+      "is_an_ability": true,
+      "initial_keyboard_target": "front_friendly"
+    },
+    {
+      "id": "IceBlastAbility",
+      "names": {
+        "english": "Ice Blast"
+      },
+      "descriptions": {
+        "english": "Apply [frostbite] equal to [attack] to target unit. Starts on cooldown 1."
+      },
+      "card_type": "spell",
+      "rarity": "common",
+      "class": "@ClassPathogens",
+      "effects": ["@IceBlastScaling"],
+      "cooldown": 2,
+      "initial_cooldown": 1,
+      "is_an_ability": true,
+      "targetless": false,
+      "initial_keyboard_target": "front_friendly"
+    }
+  ],
+    "traits": [
+    {
+        "id": "IceCoreScalingAttack",
+        "name": "CardTraitScalingUpgradeUnitAttack",
+        "param_tracked_value": "any_monster_spawned",
+        "param_entry_duration": "this_battle",
+        "param_int": 1
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "IceCoreOne",
+      "bonus_damage": 0,
+      "upgrade_will_be_scaled_by_non_magic_power_trait": true
+    }
+  ],
+  "relics": [
+    {
+      "id": "IceCore",
+      "type": "collectable",
+      "names": {
+        "english": "Ice Core",
+        "chinese": ""
+      },
+      "descriptions": {
+        "english": ".",
+        "chinese": ""
+      },
+      "lore_tooltips": [
+        {
+          "english": ".",
+          "chinese": ""
+        }
+      ],
+      "lore_style": "herzal",
+      "relic_effects": [ "@IceCoreContagion" ],
+      "icon": "@IceCoreArtifactIcon",
+      "icon_small": "@IceCoreArtifactSmallIcon",
+      "extensions": [
+        {
+          "collectable": {
+            "class": "@ClassPathogens",
+            "pools": ["MegaRelicPool" ],
+            "rarity": "common"
+          }
+        }
+      ]
+    }
+  ],
+  "relic_effects": [
+    {
+      "id": "IceCoreContagion",
+      "name": "RelicEffectAddTrigger",
+      "triggers": [@IceCoreSpawn],
+      "param_source_team": "monsters",
+      "param_bool": true,
+      "conditions": ["@IceCoreConditions"]
+    }
+  ],
+ "relic_effect_conditions": [
+    {
+      "id": "IceCoreConditions",     
+      "param_tracked_value": "any_monster_spawned",
+      "param_entry_duration": "this_battle",
+      "param_comparator": [
+        "greater_than",
+        "equal"
+      ],
+      "param_int": 1,
+      "allow_multiple_triggers_per_duration": false
+    }
+  ],
+  "character_triggers": [
+  {
+    "id": "IceCoreSpawn",
+    "trigger": "on_spawn",
+    "effects": ["@IceCoreAddAbility", "@IceCoreGainStasis"],
+    "hide_visual_and_ignore_silence": true
+  }
+  ],
+  "effects": [
+  {
+    "id": "IceCoreAddAbility",
+    "name": "CardEffectSetUnitAbility",
+    "target_mode": "self",
+    "target_team": "monsters",
+    "param_card": "@IceCoreAbility"
+  },
+    {
+      "id": "IceCoreGainStasis",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "self",
+      "target_team": "monsters",
+      "param_status_effects": [
+        {
+        "status": "untouchable",
+        "count": 1
+        }
+      ]
+    },
+  {
+    "id": "IceCoreAbilityRemove",
+    "name": "CardEffectRemoveAbility",
+    "target_mode": "self"
+  },
+    {
+      "id": "IceCoreScaling",
+      "name": "CardEffectAddTempCardUpgradeToUnits",
+      "target_mode": "self",
+      "target_team": "monsters",
+      "param_upgrade": "@IceCoreOne"
+    },
+    {
+      "id": "IceCoreRemoveStasis",
+      "name": "CardEffectRemoveStatusEffect",
+      "target_mode": "self",
+      "param_status_effects": [
+        {
+          "status": "untouchable",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "IceCoreIceBlast",
+      "name": "CardEffectSetUnitAbility",
+      "target_mode": "self",
+      "target_team": "monsters",
+      "param_card": "@IceBlastAbility"
+    },
+    {
+      "id": "@IceBlastScaling",
+      "name": "CardEffectAddStatusEffectPerSelfAttack",
+      "target_mode": "drop_target_character",
+      "target_team": "both",
+      "param_status_effects": [
+        {
+          "status": "poison",
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "sprites": [
+    {
+      "id": "IceCoreArtifactIcon",
+      "path": "textures/relic_art/IceCoreArtifact.png"
+    },
+    {
+      "id": "IceCoreArtifactSmallIcon",
+      "path": "textures/relic_art/IceCoreHUD.png"
+    }
+  ]
+}
