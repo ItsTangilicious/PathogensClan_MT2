@@ -9,7 +9,7 @@
         "chinese": ""
       },
       "descriptions": {
-        "english": "After a unit is summoned, trigger [rally] an additional time on all floors.",
+        "english": "The first two times a unit is summoned each turn, trigger [rally] an additional time on all floors.",
         "chinese": ""
       },
       "lore_tooltips": [
@@ -39,13 +39,27 @@
       "name": "RelicEffectAddTrigger",
       "source_team": "monsters",
       "param_bool": true,
-      "triggers": ["@NetworkPostSummonTrigger"]
+      "triggers": ["@NetworkPostSummonTrigger"],
+      "conditions": ["@NetworkConditions"]
+    }
+  ],
+  "relic_effect_conditions": [
+    {
+      "id": "NetworkConditions",
+      "param_tracked_value": "any_monster_spawned",
+      "param_entry_duration": "this_turn",
+      "param_comparator": [
+        "less_than",
+        "equal"
+      ],
+      "param_int": 2,
+      "allow_multiple_triggers_per_duration": false
     }
   ],
   "character_triggers": [
     {
         "id": "NetworkPostSummonTrigger",
-        "trigger": "on_unscaled_spawn",
+        "trigger": "on_spawn",
         "descriptions": {
           "english": "?"
         },
@@ -60,7 +74,7 @@
   "effects": [
     {
       "id": "NetworkMoreRally",
-      "name": "CardEffectReplayTrigger",
+      "name": "CardEffectPlayUnitTrigger",
       "target_mode": "tower",
       "target_team": "monsters",
       "param_trigger": "card_monster_played"

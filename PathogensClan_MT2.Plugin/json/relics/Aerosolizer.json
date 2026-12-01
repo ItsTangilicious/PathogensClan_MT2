@@ -37,8 +37,8 @@
     {
       "id": "AerosolizerContagion",
       "name": "RelicEffectAddTrigger",
-      "triggers": [@AerosolizerExtinguish],
-      "param_source_team": "both",
+      "triggers": ["@AerosolizerExtinguish"],
+      "source_team": "both",
       "param_bool": true
     }
   ],
@@ -64,7 +64,7 @@
     ],
     "param_int": 12
   }
-  ]
+  ],
   "sprites": [
     {
       "id": "AerosolizerArtifactIcon",

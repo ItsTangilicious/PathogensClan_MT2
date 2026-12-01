@@ -7,7 +7,7 @@
         "english": "Melt"
       },
       "descriptions": {
-        "english": "Gain +[trait0.power][attack] for each friendly unit spawned during this battle. Remove [stasis]. Removes ability on use."
+        "english": "Gain +[trait0.power][attack] for each friendly unit spawned during this battle. Remove [stasis]. Removes ability on use. Gain the [ability]: Ice Blast."
       },
       "card_type": "spell",
       "rarity": "common",
@@ -15,6 +15,7 @@
       "effects": ["@IceCoreScaling", "@IceCoreRemoveStasis", "@IceCoreAbilityRemove", "@IceCoreIceBlast"],
       "traits": ["@IceCoreScalingAttack"],
       "cooldown": 1,
+      "targetless": true,
       "is_an_ability": true,
       "initial_keyboard_target": "front_friendly"
     },
@@ -34,6 +35,7 @@
       "initial_cooldown": 1,
       "is_an_ability": true,
       "targetless": false,
+      "targets_room": true,
       "initial_keyboard_target": "front_friendly"
     }
   ],
@@ -43,7 +45,7 @@
         "name": "CardTraitScalingUpgradeUnitAttack",
         "param_tracked_value": "any_monster_spawned",
         "param_entry_duration": "this_battle",
-        "param_int": 1
+        "param_int": 2
     }
   ],
   "upgrades": [
@@ -62,7 +64,7 @@
         "chinese": ""
       },
       "descriptions": {
-        "english": ".",
+        "english": "The first unit you summon each battle gains [stasis] and the [ability]: Melt.",
         "chinese": ""
       },
       "lore_tooltips": [
@@ -90,8 +92,8 @@
     {
       "id": "IceCoreContagion",
       "name": "RelicEffectAddTrigger",
-      "triggers": [@IceCoreSpawn],
-      "param_source_team": "monsters",
+      "triggers": ["@IceCoreSpawn"],
+      "source_team": "monsters",
       "param_bool": true,
       "conditions": ["@IceCoreConditions"]
     }
@@ -102,7 +104,7 @@
       "param_tracked_value": "any_monster_spawned",
       "param_entry_duration": "this_battle",
       "param_comparator": [
-        "greater_than",
+        
         "equal"
       ],
       "param_int": 1,
@@ -168,7 +170,7 @@
       "param_card": "@IceBlastAbility"
     },
     {
-      "id": "@IceBlastScaling",
+      "id": "IceBlastScaling",
       "name": "CardEffectAddStatusEffectPerSelfAttack",
       "target_mode": "drop_target_character",
       "target_team": "both",
