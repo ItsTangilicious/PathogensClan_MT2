@@ -101,11 +101,13 @@ namespace PathogensClan_MT2.Plugin
                         // Shop Upgrades (Enhancer)
                         "json/enhancers/basic_enhancer.json",
                         // Artifacts
+                        "json/relics/Aerosolizer.json",
                         "json/relics/BallofPhlegm.json",
                         "json/relics/BottledTerrarium.json",
                         "json/relics/FibroticLungs.json",
                         "json/relics/GrantReapplication.json",
                         "json/relics/HerzalsAnvil.json",
+                        "json/relics/IceCore.json",
                         "json/relics/MitoticDivision.json",
                         "json/relics/MycorrhizalNetwork.json",
                         "json/relics/ResearchNotebook.json",
