@@ -9,7 +9,7 @@
         "chinese": ""
       },
       "descriptions": {
-        "english": ".",
+        "english": "After a unit is summoned, trigger [rally] an additional time on all floors.",
         "chinese": ""
       },
       "lore_tooltips": [
@@ -36,8 +36,34 @@
   "relic_effects": [
     {
       "id": "NetworkAltCost",
-     "name": "@RelicEffectPayCardCostWithToxicity",
-      "param_int": 1
+      "name": "RelicEffectAddTrigger",
+      "source_team": "monsters",
+      "param_bool": true,
+      "triggers": ["@NetworkPostSummonTrigger"]
+    }
+  ],
+  "character_triggers": [
+    {
+        "id": "NetworkPostSummonTrigger",
+        "trigger": "on_unscaled_spawn",
+        "descriptions": {
+          "english": "?"
+        },
+        "hide_visual_and_ignore_silence": true,
+        "effects": [
+            {
+                "id": "@NetworkMoreRally"
+            }
+        ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "NetworkMoreRally",
+      "name": "CardEffectReplayTrigger",
+      "target_mode": "tower",
+      "target_team": "monsters",
+      "param_trigger": "card_monster_played"
     }
   ],
   "sprites": [
