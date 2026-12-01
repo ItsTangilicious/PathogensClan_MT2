@@ -81,7 +81,7 @@ namespace PathogensClan_MT2.Plugin
                        
                         // Units
                         "json/units/AsymptomaticCarrier.json",                    
-                        "json/units/basic_banner_unit.json",
+                        "json/units/AntigenMimic.json",
                         "json/units/BorreliaDaemonium.json",
                         "json/units/PlagueBringer.json",
                         "json/units/SimplexvirusDiabolicus.json",
