@@ -12,7 +12,12 @@
     {
       "id": "PathogensEphemeral",
       "name": "CardTraitEphemeral"
-    }
+    },
+    {
+      "id": "Kaboom",
+      "name": "CardTraitDamageOverflow",
+      "param_int": 2
+  }
   ],
   "card_pools": [
     {
