@@ -84,7 +84,7 @@
     {
       "id": "BoosterShotResolveTrigger",
       "descriptions": {
-        "english": "Gain +[effect0.upgrade.bonushp][health].<br>"
+        "english": "+[effect0.upgrade.bonushp][health].<br>"
       },
       "trigger": "post_combat",
       "effects": ["@BoosterShotResolveEffect"]
