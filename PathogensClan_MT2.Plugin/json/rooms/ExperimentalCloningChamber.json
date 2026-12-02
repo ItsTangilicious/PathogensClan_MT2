@@ -90,7 +90,7 @@
     },
     {
       "id": "ExperimentalCloningChamberIcon",
-      "path": "textures/icons/ExperimentalCloningChamberIcon.png"
+      "path": "textures/icons/BasicRoomIcon.png"
     }
   ]
 }

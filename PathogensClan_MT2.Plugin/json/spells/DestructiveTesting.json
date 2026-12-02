@@ -3,7 +3,7 @@
   "cards": [
     {
       "id": "DestructiveTestingSpellCard",
-      "cost": 0,
+      "cost": 1,
       "card_type": "spell",
       "names": {
         "english": "Destructive Testing",

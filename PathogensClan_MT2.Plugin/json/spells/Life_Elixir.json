@@ -3,7 +3,7 @@
   "cards": [
     {
       "id": "LifeElixirSpellCard",
-      "cost": 0,
+      "cost": 1,
       "card_type": "spell",
       "names": {
         "english": "Life Elixir",
