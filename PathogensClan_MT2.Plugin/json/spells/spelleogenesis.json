@@ -22,7 +22,7 @@
         "@SpelleogenesisSpellApplyExplosive",
         "@SpelleogenesisSpellApplyDamage"
       ],
-      "traits": ["@Consume" , "@ApplyExplosive"
+      "traits": ["@Consume" 
       ],
       "pools": ["MegaPool"],
       "lore_tooltips": [
@@ -49,19 +49,12 @@
       "param_upgrade": "@SpelleogenesisSpellUpgradeDamage"
     }
   ],
-  "traits": [
-  {
-  "id": "ApplyExplosive",
-  "name": "CardTraitDamageOverflow",
-  "param_int": 2
-  }
-  ],
   "upgrades": [
     {
       "id": "SpelleogenesisSpellUpgradeExplosive",
       "filters": ["OnlyDamageCard"],
       "trait_upgrades": [
-       "@ApplyExplosive"
+       "@Kaboom"
         ]
     }, 
     {
