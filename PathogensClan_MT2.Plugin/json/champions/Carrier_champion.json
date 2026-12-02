@@ -30,6 +30,9 @@
     "descriptions": {
       "english": "Summon 1 Recombinant Virus."
       },
+      "override_description_key": {
+        "english": "Summon 1 Recombinant Virus."
+      },
     "is_an_ability": true,
     "cooldown": 1,
     "initial_cooldown": 0,
