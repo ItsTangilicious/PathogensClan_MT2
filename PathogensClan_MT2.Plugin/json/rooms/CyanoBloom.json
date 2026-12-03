@@ -53,9 +53,10 @@
       "target_mode": "room",
       "target_team": "monsters",      
       "param_bool": true,
-      "param_character_pool": [
+      "should_test": true,
+      "should_fail_to_cast_if_test_fails": true,
+      "param_character": 
         "@RecombinantVirusUnitCharacter"
-      ]
     }
   ],
   "upgrades": [

@@ -50,7 +50,7 @@
       "id": "RecombinantVirusSummon",
       "trigger": "on_spawn",
       "descriptions": {
-        "english": "[advance].]",
+        "english": "[advance].",
         "chinese": ""
       },
       "effects": ["@RecombinantVirusSummonAdvance"]
