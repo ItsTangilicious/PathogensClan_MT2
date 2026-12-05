@@ -10,7 +10,7 @@
         "chinese": "示例房间"
       },
       "descriptions": {
-        "english": "Apply [multistrike] [effect0.upgrade.roommodifier0.effect0.status0.power] to firendly units without [multistrike] at the start of combat.",
+        "english": "Apply [Conductor_replicate] [effect0.upgrade.roommodifier0.effect0.status0.power] to friendly units without [Conductor_replicate] at the start of combat.",
         "chinese": "示例房间"
       },
       "rarity": "uncommon",
@@ -47,11 +47,14 @@
       "name": "CardEffectAddStatusEffect",
       "target_mode": "room",
       "target_team": "monsters",
-      "target_mode_status_effects_excluded_filter": ["multistrike"],
-      "param_status_effects": [
+      "target_mode_status_effects_excluded_filter": [{"id": "@replicate", "mod_reference": "Conductor"}],
+     "param_status_effects": [
         {
-          "status": "multistrike",
-          "count": 1
+        "status": {
+          "id": "@replicate",
+          "mod_reference": "Conductor"
+        },
+        "count": 1
         }
       ]
     }

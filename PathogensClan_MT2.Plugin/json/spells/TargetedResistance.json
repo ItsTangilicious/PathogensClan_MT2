@@ -10,7 +10,7 @@
         "chinese": ""
       },
       "descriptions": {
-        "english": "Apply [armor] [effect0.status0.power]. Add a <b>Broad Immunity</b> to your discard.",
+        "english": "Apply [armor] [effect0.status0.power] to friendly units. Add a <b>Broad Immunity</b> to your discard.",
         "chinese": ""
       },
       "rarity": "rare",
@@ -101,10 +101,10 @@
         "id": "TargetedResistanceReserve",
         "trigger": "on_unplayed_positive",
         "descriptions": {
-            "english": "Apply [armor] [effect0.status0.power] and [rage] [effect1.status1.power] to the front friendly unit. Add a <b>Broad Immunity</b> to your discard and <b>Purge</b> this card."
+            "english": "Apply [armor] [effect0.status0.power] and [rage] [effect1.status0.power] to the front friendly unit. Add a <b>Broad Immunity</b> to your discard and <b>Purge</b> this card."
         },
         "effects": [
-            "@TargetedResistanceAOEArmor", "@TargetedResistanceAOEArmor", "@TargetedResistanceConvert", "@TargetedResistancePurgeMe"
+            "@TargetedResistanceAOEArmor", "@TargetedResistanceAOERage", "@TargetedResistanceConvert", "@TargetedResistancePurgeMe"
         ]
     }
 ],

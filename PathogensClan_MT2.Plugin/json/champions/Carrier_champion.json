@@ -52,7 +52,7 @@
     "targetless": true,
     "targets_room": false,
     "card_type": "spell",
-    "effects": [ "@ZeroVirus1", "@ZeroVirus2"] 
+    "effects": [ "@ZeroVirus1", "@ZeroVirus1"] 
     },
     {
       "id": "ZeroAbility3",
@@ -68,7 +68,7 @@
     "targetless": true,
     "targets_room": false,
     "card_type": "spell",
-    "effects": [ "@ZeroVirus1", "@ZeroVirus2", "@ZeroVirus3"] 
+    "effects": [ "@ZeroVirus1", "@ZeroVirus1", "@ZeroVirus1"] 
     }
   ],
   "characters": [
@@ -284,7 +284,7 @@
     },
     {
       "id": "ZeroVirus1",
-      "name": "CardEffectSpawnMonster",
+      "name": "@CardEffectSpawnMonsterOnNonMonsterCard",
       "target_mode": "room",
       "target_team": "monsters",
       "should_test": true,
@@ -294,29 +294,7 @@
        "param_character": 
         "@RecombinantVirusUnitCharacter"
     },
-    {
-      "id": "ZeroVirus2",
-      "name": "CardEffectSpawnMonster",
-      "target_mode": "room",
-      "target_team": "monsters",
-      "should_test": true,
-      "should_fail_to_cast_if_test_fails": true,
-      "should_cancel_subsequent_effects_if_test_fails": true,
-      "param_bool": true,
-      "param_character": 
-        "@RecombinantVirusUnitCharacter"
-    },
-    {
-      "id": "ZeroVirus3",
-      "name": "CardEffectSpawnMonster",
-      "target_mode": "room",
-      "target_team": "monsters",
-      "should_test": true,
-      "should_fail_to_cast_if_test_fails": true,
-      "param_bool": true,
-      "param_character": 
-        "@RecombinantVirusUnitCharacter"
-    },
+    
     {
       "id": "BioDraw1",
       "name": "CardEffectDrawType",        

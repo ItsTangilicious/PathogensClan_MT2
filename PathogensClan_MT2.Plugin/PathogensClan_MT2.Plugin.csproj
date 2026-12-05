@@ -19,7 +19,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" />
-    <PackageReference Include="TrainworksReloaded.Base" Version="0.7.*" />
+    <PackageReference Include="TrainworksReloaded.Base" Version="0.8.*" />
     <PackageReference Include="Conductor.MonsterTrain2" Version="0.6.*" />
   </ItemGroup>
 
