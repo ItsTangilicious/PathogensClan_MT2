@@ -22,6 +22,9 @@
         "@EpidemicSpellApplyContagion",
         "@EpidemicSpellDealDamage"
       ],
+       "additional_tooltips": [
+        "@debuffTT"
+      ],
       "traits": [
         "@EpidemicScaling"
       ],
