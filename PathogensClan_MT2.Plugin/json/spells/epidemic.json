@@ -23,7 +23,7 @@
         "@EpidemicSpellDealDamage"
       ],
        "additional_tooltips": [
-        "@debuffTT"
+        "@debuffTT", "@ToxicityTooltip"
       ],
       "traits": [
         "@EpidemicScaling"
