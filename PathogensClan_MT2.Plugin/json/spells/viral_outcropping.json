@@ -23,6 +23,9 @@
       "effects": [
         "@ViralOutcropping1",  "@ViralOutcropping1",  "@ViralSpend", "@ViralOutcropping1",  "@ViralOutcropping1"
       ],
+      "additional_tooltips": [
+        "@ToxicityTooltip"
+      ],
       "lore_tooltips": [
         {
           "english": ".",
