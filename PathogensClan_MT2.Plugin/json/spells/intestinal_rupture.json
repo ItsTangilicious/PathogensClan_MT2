@@ -22,6 +22,9 @@
         "@IntestinalRuptureSpellDealDamage",
         "@IntestinalRuptureSpellApplyContagion"
       ],
+       "additional_tooltips": [
+        "@ToxicityTooltip"
+      ],
       "triggers":[
         "@IntestinalSlay"
       ],
