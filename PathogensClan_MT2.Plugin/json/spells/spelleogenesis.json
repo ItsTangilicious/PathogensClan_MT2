@@ -22,6 +22,9 @@
         "@SpelleogenesisSpellApplyExplosive",
         "@SpelleogenesisSpellApplyDamage"
       ],
+      "additional_tooltips": [
+        "@magicpowerTT"
+      ],
       "traits": ["@Consume" 
       ],
       "pools": ["MegaPool"],
