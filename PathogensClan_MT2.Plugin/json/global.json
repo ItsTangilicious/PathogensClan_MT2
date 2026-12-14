@@ -26,5 +26,57 @@
         "@VirionStarterCard"
       ]
     }
+  ],
+  "additional_tooltips": [
+    {
+      "id": "debuffTT",
+      "descriptions": {
+        "key": "CardEffectDebuff_TooltipText"
+      },
+      "titles": {
+        "key": "CardEffectDebuff_TooltipTitle"
+      },
+      "style": "negative"
+    },
+    {
+      "id": "contagionTT",
+      "descriptions": {
+        "key": "At the end of turn, each unit with Contagion applies Contagion 1 to all enemy units.<br>If a unit has Contagion stacks at least equal to its health, it then takes damage equal its number of Contagion stacks."
+      },
+      "titles": {
+        "key": "Contagion"
+      },
+      "style": "negative"
+    },
+    {
+      "id": "magicpowerTT",
+      "descriptions": {
+        "key": "CardTraitMagicPower_TooltipText"
+      },
+      "titles": {
+        "key": "CardTraitMagicPower_TooltipTitle"
+      },
+      "style": "default"
+    },
+     {
+      "id": "meltTT",
+      "descriptions": {
+        "key": "Melt"
+      },
+      "titles": {
+        "key": "Gain +2[attack] for each friendly unit spawned during this battle. Remove [stasis]. Removes ability on use. Gain the [ability]: Ice Blast."
+      },
+      "style": "ability"
+    },
+    {
+      "id": "iceblastTT",
+      "descriptions": {
+        "key": "Ice Blast"
+      },
+      "titles": {
+        "key": "Apply [frostbite] equal to [attack] to target unit. Starts on cooldown 1."
+      },
+      "style": "ability"
+    }
   ]
 }
