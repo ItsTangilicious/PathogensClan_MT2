@@ -22,9 +22,7 @@
         "@MiraculousRecoveryHeal",
         "@MiraculousRecoveryRemoveDebuff"
       ],
-       "additional_tooltips": [
-        "@debuffTT"
-      ],
+       
       "pools": ["MegaPool", "SpellsNotAllowedSpellPowerPool"],
       "lore_tooltips": [
         {
@@ -45,6 +43,9 @@
     {
       "id": "MiraculousRecoveryRemoveDebuff",
       "name": "CardEffectRemoveAllStatusEffects",
+      "additional_tooltips": [
+        "@debuffTT"
+      ],
       "target_mode": "last_targeted_characters",
       "target_team": "monsters",
       "param_int": 1

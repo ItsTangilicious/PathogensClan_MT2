@@ -27,56 +27,68 @@
       ]
     }
   ],
+  "replacement_texts": [
+        {
+            "key": "Contagion",
+            "texts": {
+                "english": "<sprite name=\"PathogensClan_MT2.Plugin-Sprite-Contagion\">"
+            }
+        }
+    ],
   "additional_tooltips": [
     {
       "id": "debuffTT",
       "descriptions": {
-        "key": "CardEffectDebuff_TooltipText"
+        "english": "Debuff effects are generally negative for their target and are represented by red icons."
       },
       "titles": {
-        "key": "CardEffectDebuff_TooltipTitle"
+        "english": "Debuff"
       },
       "style": "negative"
     },
     {
       "id": "contagionTT",
       "descriptions": {
-        "key": "At the end of turn, each unit with Contagion applies Contagion 1 to all enemy units.<br>If a unit has Contagion stacks at least equal to its health, it then takes damage equal its number of Contagion stacks."
+        "english": "At the end of turn, each unit with Contagion applies Contagion 1 to all enemy units.<br>If a unit has Contagion stacks at least equal to its health, it then takes damage equal its number of Contagion stacks."
       },
       "titles": {
-        "key": "Contagion"
+        "english": "[PathogensClan_MT2.Plugin_Contagion]Contagion"
       },
-      "style": "negative"
+      "style": "negative",
+      "allow_secondary_placement": true
     },
     {
       "id": "magicpowerTT",
       "descriptions": {
-        "key": "CardTraitMagicPower_TooltipText"
+        "english": "Increases the amount of damage dealt and health restored by spells."
       },
       "titles": {
-        "key": "CardTraitMagicPower_TooltipTitle"
+        "english": "Magic Power"
       },
-      "style": "default"
+      "style": "default",
+      "allow_secondary_placement": true
     },
      {
       "id": "meltTT",
       "descriptions": {
-        "key": "Melt"
+        "english": "Cooldown 1<br>Gain +2[attack] for each friendly unit spawned during this battle. Remove [stasis]. Removes ability on use. Gain the [ability]: Ice Blast."
       },
       "titles": {
-        "key": "Gain +2[attack] for each friendly unit spawned during this battle. Remove [stasis]. Removes ability on use. Gain the [ability]: Ice Blast."
+        "english": "Melt"
       },
-      "style": "ability"
+      "style": "ability",
+      "allow_secondary_placement": true
     },
     {
       "id": "iceblastTT",
       "descriptions": {
-        "key": "Ice Blast"
+        "english": "Cooldown 2<br>Apply [frostbite] equal to [attack] to target unit. Starts on cooldown 1."
       },
       "titles": {
-        "key": "Apply [frostbite] equal to [attack] to target unit. Starts on cooldown 1."
+        "english": "Ice Blast"
       },
-      "style": "ability"
+      "style": "ability",
+      "allow_secondary_placement": true
     }
   ]
 }

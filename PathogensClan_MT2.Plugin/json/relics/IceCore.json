@@ -12,10 +12,7 @@
       "card_type": "spell",
       "rarity": "common",
       "class": "@ClassPathogens",
-      "effects": ["@IceCoreScaling", "@IceCoreRemoveStasis", "@IceCoreAbilityRemove", "@IceCoreIceBlast"],
-      "additional_tooltips": [
-        "@meltTT", "@iceblastTT"
-      ],
+      "effects": ["@IceCoreScaling", "@IceCoreRemoveStasis", "@IceCoreAbilityRemove", "@IceCoreIceBlast"],      
       "traits": ["@IceCoreScalingAttack"],
       "cooldown": 1,
       "targetless": true,
@@ -96,6 +93,9 @@
       "id": "IceCoreContagion",
       "name": "RelicEffectAddTrigger",
       "triggers": ["@IceCoreSpawn"],
+      "additional_tooltips": [
+        "@meltTT", "@iceblastTT"
+      ],
       "source_team": "monsters",
       "param_bool": true,
       "conditions": ["@IceCoreConditions"]

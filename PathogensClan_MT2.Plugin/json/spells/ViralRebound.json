@@ -3,7 +3,7 @@
   "cards": [
     {
       "id": "ViralReboundSpellCard",
-      "cost": 3,
+      "cost": 2,
       "card_type": "spell",
       "names": {
         "english": "Abnormal Cross-Reactivity",
@@ -13,12 +13,13 @@
         "english": "Apply [conduit] to a friendly unit equal to [effect0.status1.power]x [PathogensClan_MT2.Plugin_contagion] on this floor.",
         "chinese": ""
       },
-      "rarity": "common",
+      "rarity": "rare",
       "targets_room": true,
       "targetless": false,
       "class": "@ClassPathogens",
       "card_art": "@ViralReboundSpellCardArt",
       "effects": [ "@ViralReboundGainConduit" ],
+      "traits": ["@Consume"],
       "pools": ["MegaPool"],
       "lore_tooltips": [
         {

@@ -10,7 +10,7 @@
         "chinese": ""
       },
       "descriptions": {
-        "english": "Summon 2 Recombinant Virus. Then, if you have [effect1.powerabs][PathogensClan_MT2.Plugin_Toxicity], spend it to Summon 2 Recombinant Virus.",
+        "english": "Summon 2 Recombinant Virus. Then, if you have [effect2.powerabs][PathogensClan_MT2.Plugin_Toxicity], spend it to Summon 2 Recombinant Virus.",
         "chinese": ""
       },
       "rarity": "common",
@@ -23,9 +23,7 @@
       "effects": [
         "@ViralOutcropping1",  "@ViralOutcropping1",  "@ViralSpend", "@ViralOutcropping1",  "@ViralOutcropping1"
       ],
-      "additional_tooltips": [
-        "@ToxicityTooltip"
-      ],
+      
       "lore_tooltips": [
         {
           "english": ".",
@@ -54,6 +52,9 @@
   {
       "id": "ViralSpend",
       "name": "@CardEffectRewardToxicity",
+      "additional_tooltips": [
+        "@ToxicityTooltip"
+      ],
       "target_mode": "room",
       "param_int": -1,
       "should_test": true,

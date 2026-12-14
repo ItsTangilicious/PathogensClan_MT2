@@ -19,10 +19,7 @@
         }
       ],
       "lore_style": "herzal",
-      "relic_effects": [ "@TerrariumMagic" ],
-      "additional_tooltips": [
-        "@magicpowerTT"
-      ],
+      "relic_effects": [ "@TerrariumMagic" ],      
       "icon": "@BottledTerrariumArtifactIcon",
       "icon_small": "@BottledTerrariumArtifactSmallIcon",
       "extensions": [
@@ -41,6 +38,9 @@
       "id": "TerrariumMagic",
       "name": "RelicEffectModifyCardMagicPowerOnCardPlayed",
       "conditions": ["@TerrariumConditions"],
+      "additional_tooltips": [
+        "@magicpowerTT"
+      ],
       "param_int": 1
     }
   ],

@@ -10,16 +10,17 @@
         "chinese": ""
       },
       "descriptions": {
-        "english": "Apply [Conductor_replicate] [effect0.status0.power] to a friendly unit.",
+        "english": "If you have [effect0.powerabs][PathogensClan_MT2.Plugin_Toxicity], spend it to apply [Conductor_replicate] [effect1.status0.power] to a friendly unit.",
         "chinese": ""
       },
-      "rarity": "rare",
+      "rarity": "common",
       "targets_room": true,
       "targetless": false,
       "class": "@ClassPathogens",
       "card_art": "@LifeElixirSpellCardArt",
       "traits": ["@Consume"],
       "effects": [
+        "@ElixirSpend",
         "@LifeElixirSpellApplyEffect"
       ],
       "pools": ["MegaPool"],
@@ -32,6 +33,18 @@
     }
   ],
   "effects": [
+     {
+      "id": "ElixirSpend",
+      "name": "@CardEffectRewardToxicity",
+      "additional_tooltips": [
+        "@ToxicityTooltip"
+      ],
+      "target_mode": "room",
+      "param_int": -3,
+      "should_test": true,
+      "should_fail_to_cast_if_test_fails": false,
+      "should_cancel_subsequent_effects_if_test_fails": true
+    },
     {
       "id": "LifeElixirSpellApplyEffect",
       "name": "CardEffectAddStatusEffect",

@@ -3,7 +3,7 @@
   "cards": [
     {
       "id": "EpidemicSpellCard",
-      "cost": 3,
+      "cost": 4,
       "card_type": "spell",
       "names": {
         "english": "Epidemic",
@@ -21,10 +21,7 @@
       "effects": [
         "@EpidemicSpellApplyContagion",
         "@EpidemicSpellDealDamage"
-      ],
-       "additional_tooltips": [
-        "@debuffTT", "@ToxicityTooltip"
-      ],
+      ],       
       "traits": [
         "@EpidemicScaling"
       ],
@@ -65,6 +62,9 @@
     {
       "id": "EpidemicSpellDealDamage",
       "name": "CardEffectDamage",
+      "additional_tooltips": [
+        "@debuffTT"
+      ],
       "target_mode": "room",
       "target_team": "heroes"
     },
@@ -82,6 +82,9 @@
     {
       "id": "EpidemicToxicityGain",      
       "name": "@CardEffectRewardToxicity",
+      "additional_tooltips": [
+        "@ToxicityTooltip"
+      ],
       "target_mode": "room",
       "param_int": 2,
       "should_test": true,

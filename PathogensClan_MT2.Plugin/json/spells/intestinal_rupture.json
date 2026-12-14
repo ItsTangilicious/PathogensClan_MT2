@@ -22,9 +22,7 @@
         "@IntestinalRuptureSpellDealDamage",
         "@IntestinalRuptureSpellApplyContagion"
       ],
-       "additional_tooltips": [
-        "@ToxicityTooltip"
-      ],
+      
       "triggers":[
         "@IntestinalSlay"
       ],
@@ -71,6 +69,9 @@
     {
       "id": "IntestinalToxicityGain",      
       "name": "@CardEffectRewardToxicity",
+      "additional_tooltips": [
+        "@ToxicityTooltip"
+      ],
       "target_mode": "room",
       "param_int": 1,
       "should_test": true,

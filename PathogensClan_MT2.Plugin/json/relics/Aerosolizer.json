@@ -20,9 +20,7 @@
       ],
       "lore_style": "herzal",
       "relic_effects": [ "@AerosolizerContagion" ],
-      "additional_tooltips": [
-        "@contagionTT"
-      ],
+      
       "icon": "@AerosolizerArtifactIcon",
       "icon_small": "@AerosolizerArtifactSmallIcon",
       "extensions": [
@@ -41,6 +39,9 @@
       "id": "AerosolizerContagion",
       "name": "RelicEffectAddTrigger",
       "triggers": ["@AerosolizerExtinguish"],
+      "additional_tooltips": [
+        "@contagionTT"
+      ],
       "source_team": "both",
       "param_bool": true
     }
@@ -58,6 +59,7 @@
   {
     "id": "AerosolizerSpread",
     "name": "CardEffectTransferAllStatusEffectsFromUnit",
+    
     "target_mode": "self",
     "param_status_effects": [
       {
@@ -68,6 +70,7 @@
     "param_int": 12
   }
   ],
+  
   "sprites": [
     {
       "id": "AerosolizerArtifactIcon",

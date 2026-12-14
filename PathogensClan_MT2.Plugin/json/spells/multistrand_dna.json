@@ -19,9 +19,7 @@
       "class": "@ClassPathogens",
       "card_art": "@MultistrandDNASpellCardArt",
       "effects": [ "@MultistrandDNAGainToxicity", "@MultistrandDNAApplyUpgrade"],
-      "additional_tooltips": [
-        "@ToxicityTooltip"
-      ],
+      
       "traits": ["@Consume"],
       "pools": ["MegaPool"],
       "lore_tooltips": [
@@ -36,6 +34,9 @@
     {
       "id": "MultistrandDNAGainToxicity",
       "name": "@CardEffectRewardToxicity",
+      "additional_tooltips": [
+        "@ToxicityTooltip"
+      ],
       "target_mode": "room",
       "param_int": -5,
       "should_test": true,
