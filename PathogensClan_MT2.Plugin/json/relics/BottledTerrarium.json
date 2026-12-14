@@ -20,6 +20,9 @@
       ],
       "lore_style": "herzal",
       "relic_effects": [ "@TerrariumMagic" ],
+      "additional_tooltips": [
+        "@magicpowerTT"
+      ],
       "icon": "@BottledTerrariumArtifactIcon",
       "icon_small": "@BottledTerrariumArtifactSmallIcon",
       "extensions": [
