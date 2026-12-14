@@ -13,6 +13,9 @@
       "rarity": "common",
       "class": "@ClassPathogens",
       "effects": ["@IceCoreScaling", "@IceCoreRemoveStasis", "@IceCoreAbilityRemove", "@IceCoreIceBlast"],
+      "additional_tooltips": [
+        "@meltTT", "@iceblastTT"
+      ],
       "traits": ["@IceCoreScalingAttack"],
       "cooldown": 1,
       "targetless": true,
