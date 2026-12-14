@@ -19,6 +19,9 @@
       "class": "@ClassPathogens",
       "card_art": "@MultistrandDNASpellCardArt",
       "effects": [ "@MultistrandDNAGainToxicity", "@MultistrandDNAApplyUpgrade"],
+      "additional_tooltips": [
+        "@ToxicityTooltip"
+      ],
       "traits": ["@Consume"],
       "pools": ["MegaPool"],
       "lore_tooltips": [
