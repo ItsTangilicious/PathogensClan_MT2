@@ -20,6 +20,9 @@
       ],
       "lore_style": "herzal",
       "relic_effects": [ "@AerosolizerContagion" ],
+      "additional_tooltips": [
+        "@contagionTT"
+      ],
       "icon": "@AerosolizerArtifactIcon",
       "icon_small": "@AerosolizerArtifactSmallIcon",
       "extensions": [
