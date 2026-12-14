@@ -22,6 +22,9 @@
         "@MiraculousRecoveryHeal",
         "@MiraculousRecoveryRemoveDebuff"
       ],
+       "additional_tooltips": [
+        "@debuffTT"
+      ],
       "pools": ["MegaPool", "SpellsNotAllowedSpellPowerPool"],
       "lore_tooltips": [
         {
