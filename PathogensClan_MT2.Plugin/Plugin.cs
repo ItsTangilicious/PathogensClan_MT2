@@ -19,7 +19,7 @@ namespace PathogensClan_MT2.Plugin
         public void Awake()
         {
             Logger = base.Logger;
-
+            Conductor.Flags.EnableGenericShardTooltipText();
             // Setup Game Client
             var client = Client.Value;
             DepInjector.AddProvider(client);

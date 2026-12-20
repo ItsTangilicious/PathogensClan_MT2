@@ -12,15 +12,15 @@
   "sprites": [
     {
       "id": "BasicClanEquipmentRoomBorder",
-      "path": "textures/card_borders/BasicCardBorderEquipmentRoom.png"
+      "path": "textures/card_borders/PathogensCardBorderEquipmentRoom.png"
     },
     {
       "id": "BasicClanUnitBorder",
-      "path": "textures/card_borders/BasicCardBorderUnit.png"
+      "path": "textures/card_borders/PathogensCardBorderUnit.png"
     },
     {
       "id": "BasicClanSpellBorder",
-      "path": "textures/card_borders/BasicCardBorderSpell.png"
+      "path": "textures/card_borders/PathogensCardBorderSpell.png"
     }
   ]
 }

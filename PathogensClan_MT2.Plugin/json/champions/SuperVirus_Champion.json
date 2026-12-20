@@ -131,7 +131,15 @@
       },
       "bonus_damage": 0,
       "bonus_hp": 0,
-      "card_trigger_upgrades": [ "@SuperVirusIceTriggerII" ]
+      "remove_upgrades": ["@SuperVirusChampionIceI"],
+      "remove_trait_upgrades": ["@IceIsFrozen"],
+      "bonus_size": -1,
+      "card_trigger_upgrades": [ "@SuperVirusIceTriggerII" ],
+      "trait_upgrades": [
+        {
+          "id": "@IceIsFrozen"
+        }
+      ]
     },
     {
       "id": "SuperVirusChampionIceIII",
@@ -140,7 +148,16 @@
       },
       "bonus_damage": 0,
       "bonus_hp": 0,
-      "card_trigger_upgrades": [ "@SuperVirusIceTriggerIII" ]
+      "remove_upgrades": ["@SuperVirusChampionIceII"],
+      
+      "remove_trait_upgrades": ["@IceIsFrozen"],
+      "bonus_size": -1,
+      "card_trigger_upgrades": [ "@SuperVirusIceTriggerIII" ],
+      "trait_upgrades": [
+        {
+          "id": "@IceIsFrozen"
+        }
+      ]
     },
     {
       "id": "IceUpgradeSelf2",

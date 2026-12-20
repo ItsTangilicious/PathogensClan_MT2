@@ -81,15 +81,15 @@
     },
     {
       "id": "BasicBannerDisabledMapIcon",
-      "path": "textures/banners/BasicBanner_Disabled.png"
+      "path": "textures/banners/Pathogens2Banner_Disabled.png"
     },
     {
       "id": "BasicBannerEnabledMapIcon",
-      "path": "textures/banners/BasicBanner_Enabled.png"
+      "path": "textures/banners/Pathogens2Banner_Enabled.png"
     },
     {
       "id": "BasicBannerFrozenMapIcon",
-      "path": "textures/banners/BasicBanner_Frozen.png"
+      "path": "textures/banners/Pathogens2Banner_Frozen.png"
     },
     {
       "id": "BasicBannerVisitedDisabledIcon",

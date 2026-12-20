@@ -46,7 +46,8 @@
           "count": 1
         }
       ],
-      "param_int": 1
+      "param_int": 1,
+      "param_tracked_value": "status_effect_count_in_target_room"
     }
   ],
   "game_objects": [
@@ -63,7 +64,7 @@
   "sprites": [
     {
       "id": "ViralReboundSpellCardSprite",
-      "path": "textures/card_art/ProlificSpell.png"
+      "path": "textures/card_art/AbnormalCrossReact.png"
     }
   ]
 }
