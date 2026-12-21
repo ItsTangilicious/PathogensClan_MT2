@@ -196,11 +196,11 @@
     },
     {
       "id": "CarrierChampionCharacterIconB",
-      "path": "textures/card_art/CarrierChampionIcon.png"
+      "path": "textures/card_art/SupervirusIcon.png"
     },
     {
       "id": "CarrierChampionLockedIconB",
-      "path": "textures/card_art/CarrierChampionIcon.png"
+      "path": "textures/card_art/SupervirusIcon.png"
     },
     {
       "id": "CarrierChampionAPortraitB",
