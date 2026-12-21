@@ -192,7 +192,7 @@
     },
     {
       "id": "CarrierChampionAPortrait",
-      "path": "textures/card_art/CarrierChampionIcon.png"
+      "path": "textures/icons/CarrierPortrait.png"
     },
     {
       "id": "CarrierChampionCharacterIconB",
@@ -204,7 +204,7 @@
     },
     {
       "id": "CarrierChampionAPortraitB",
-      "path": "textures/card_art/CarrierChampionIcon.png"
+      "path": "textures/icons/SuperVirusPortrait.png"
     }
   ]
 }
