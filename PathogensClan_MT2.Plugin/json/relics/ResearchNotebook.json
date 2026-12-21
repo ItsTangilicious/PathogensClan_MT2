@@ -9,7 +9,7 @@
         "chinese": ""
       },
       "descriptions": {
-        "english": "When you summon your second unit each turn, draw 1 card and gain +1[ember].",
+        "english": "After [deployphase], when you summon your second unit each turn, draw 1 card and gain +1[ember].",
         "chinese": ""
       },
       "lore_tooltips": [
@@ -19,6 +19,7 @@
         }
       ],
       "lore_style": "herzal",
+      "disallow_in_deployment": true,
       "relic_effects": [ "@NotebookCardEmber" ],
       "icon": "@ResearchNotebookArtifactIcon",
       "icon_small": "@ResearchNotebookArtifactSmallIcon",
