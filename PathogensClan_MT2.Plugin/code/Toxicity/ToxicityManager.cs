@@ -17,7 +17,7 @@ namespace PathogensClan_MT2.Plugin
     public class ToxicityManager : AbstractTrackedValueHandler, IProvider, IClient
     {
         public const string ToxicitySaveDataKeyMagic = "__toxicity";
-        public const int BaseMaxToxicity = 100;
+        public const int BaseMaxToxicity = 30;
         private SaveManager? saveManager = null;
         private RelicManager? relicManager = null;
         private CardManager? cardManager = null;
