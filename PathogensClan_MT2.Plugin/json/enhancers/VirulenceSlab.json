@@ -77,7 +77,7 @@
   "sprites": [
     {
       "id": "VirulenceslabIcon",
-      "path": "textures/icons/Basicstone.png"
+      "path": "textures/icons/RallyAttackStone.png"
     }
   ]
 }
