@@ -19,6 +19,7 @@
         }
       ],
       "lore_style": "herzal",
+      "disallow_in_deployment": true,
       "relic_effects": [ "@MitoticCard" ],
       "icon": "@MitoticDivisionArtifactIcon",
       "icon_small": "@MitoticDivisionArtifactSmallIcon",
