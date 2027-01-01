@@ -4,7 +4,7 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "PathogensClan_MT2"
 name = "PathogensClan_MT2"
-versionNumber = "0.1.1"
+versionNumber = "0.1.2"
 description = "The Last Divinity succumbed to sickness. Can the Hellborne Pathogens topple the new Titans as well? Back from Monster Train 1, the Hellborne Pathogens Clan has returned!"
 websiteUrl = "https://github.com/ItsTangilicious/PathogensClan_MT2"
 containsNsfwContent = false
