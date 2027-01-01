@@ -1,12 +1,15 @@
 ﻿using BepInEx;
 using BepInEx.Logging;
+using Conductor.Data.Registers;
+using Conductor.Extensions;
+using Conductor.TrackedValues;
+using Conductor.UI;
 using HarmonyLib;
 using TrainworksReloaded.Base;
-using TrainworksReloaded.Core;
-using TrainworksReloaded.Core.Interfaces;
-using TrainworksReloaded.Core.Extensions;
 using TrainworksReloaded.Base.Extensions;
-using Conductor.UI;
+using TrainworksReloaded.Core;
+using TrainworksReloaded.Core.Extensions;
+using TrainworksReloaded.Core.Interfaces;
 
 namespace PathogensClan_MT2.Plugin
 {
@@ -14,15 +17,11 @@ namespace PathogensClan_MT2.Plugin
     public class Plugin : BaseUnityPlugin
     {
         internal static new ManualLogSource Logger = new(MyPluginInfo.PLUGIN_GUID);
-        internal static Lazy<ToxicityManager> Client = new(() => new ToxicityManager());
         // Plugin startup logic. This function is automatically called when your plugin initializes
         public void Awake()
         {
             Logger = base.Logger;
             Conductor.Flags.EnableGenericShardTooltipText();
-            // Setup Game Client
-            var client = Client.Value;
-            DepInjector.AddProvider(client);
 
             var builder = Railhead.GetBuilder();
             builder.Configure(
@@ -78,9 +77,9 @@ namespace PathogensClan_MT2.Plugin
                         // Starter (required).
                         "json/spells/virion_starter.json",
                         "json/spells/Flea.json",
-                       
+
                         // Units
-                        "json/units/AsymptomaticCarrier.json",                    
+                        "json/units/AsymptomaticCarrier.json",
                         "json/units/AntigenMimic.json",
                         "json/units/BorreliaDaemonium.json",
                         "json/units/PlagueBringer.json",
@@ -89,7 +88,7 @@ namespace PathogensClan_MT2.Plugin
                         "json/units/SplicedMonstrosity.json",
                         "json/units/VibrioInfernum.json",
                         "json/units/Virodaemonologist.json",
-                        // Non Banner Unit, that is draftable as a Battle Reward.                       
+                        // Non Banner Unit, that is draftable as a Battle Reward.
                         "json/units/CryogenicStorage.json",
                         "json/units/RecombinantVirus.json",
                         // Equipment
@@ -123,37 +122,25 @@ namespace PathogensClan_MT2.Plugin
                     );
                 }
             );
-            Railend.ConfigurePreAction(builder =>
-            {
-                builder.RegisterInstance(client);
-            });
-            Railend.ConfigurePostAction(
-                c =>
+
+
+            Roundhouse.WhenReady(MyPluginInfo.PLUGIN_GUID, 
+                ctx =>
                 {
-                    var trackedValueRegister = c.GetInstance<IRegister<CardStatistics.TrackedValueType>>();
-                    var statusEffectTriggerStageManager = c.GetInstance<IRegister<StatusEffectData.TriggerStage>>();
-                   
-                    CardStatistics.TrackedValueType GetTrackedValueType(string id)
-                    {
-                        return trackedValueRegister.GetValueOrDefault(MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.TrackedValueTypeEnum, id));
-                    }
-                    TrackedValues.Toxicity = GetTrackedValueType("Toxicity");
+                    TrackedValues.Toxicity = ctx.GetTrackedValueTypeEnum("Toxicity");
+                    const int MaximumToxicity = 10;
+                    var myClan = ctx.GetClan("ClassPathogens");
+                    var handler = new PlayerResource(MaximumToxicity, "Toxicity", myClan);
+                    TrackedValues.Toxicity.SetTrackedValueHandler(handler);
+                    SaveDataRegistry.Register(MyPluginInfo.PLUGIN_GUID, handler);
 
-                     StatusEffectData.TriggerStage GetStatusEffectTriggerStage(string id)
-                    {
-                        return statusEffectTriggerStageManager.GetValueOrDefault(MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.StatusEffectTriggerStageEnum, id));
-                    }
-                    StatusEffectTriggers.OnFullToxicity = GetStatusEffectTriggerStage("OnFullToxicity");
-                    StatusEffectTriggers.OnFullToxicityLost = GetStatusEffectTriggerStage("OnFullToxicityLost");
-
-                    
                     var hud = HudManager.GetHUD(MyPluginInfo.PLUGIN_GUID, "PathogensToxicityUI");
-                    hud?.SetTrackedValueHandler(Client.Value);
-                    
-                });
+                    hud?.SetTrackedValueHandler(handler);
+                }
+            );
 
             Logger.LogInfo($"Plugin {MyPluginInfo.PLUGIN_GUID} is loaded!");
-            
+
             var harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
             harmony.PatchAll();
 

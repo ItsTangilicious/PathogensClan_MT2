@@ -8,7 +8,7 @@ namespace PathogensClan_MT2.Plugin
     {
         protected override void HandleValueChanged(TrackedValueChangedParams changedParams)
         {
-            Plugin.Logger.LogInfo($"ToxicityHud: Value changed from {changedParams.previousValue} to {changedParams.value}");
+            Plugin.Logger.LogDebug($"ToxicityHud: Value changed from {changedParams.previousValue} to {changedParams.value}");
             base.HandleValueChanged(changedParams);
         }
     }

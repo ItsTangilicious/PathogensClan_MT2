@@ -10,6 +10,8 @@ namespace PathogensClan_MT2.Plugin
     public class CardEffectRewardToxicity : CardEffectBase
     {
         public override bool CanApplyInPreviewMode => true;
+        private static CardStatistics.StatValueData? StatValueData { get; set; }
+
         public override PropDescriptions CreateEditorInspectorDescriptions()
         {
             PropDescriptions propDescriptions = new PropDescriptions();
@@ -21,31 +23,21 @@ namespace PathogensClan_MT2.Plugin
         }
         public override bool TestEffect(CardEffectState cardEffectState, CardEffectParams cardEffectParams, ICoreGameManagers coreGameManagers)
         {
-            var container = Railend.GetContainer();
-            var toxicityManager = container.GetInstance<ToxicityManager>();
-            if (toxicityManager == null)
-            {
-                return false;
-            }
             var toxicityAmount = cardEffectState.GetParamInt();
-            return toxicityManager.GetCurrentToxicity() + toxicityAmount >= 0;
+            if (StatValueData == null)
+            {
+                StatValueData = new()
+                {
+                    trackedValue = TrackedValues.Toxicity,
+                };
+            }
+            var currentToxicity = coreGameManagers.GetCardStatistics().GetStatValue(StatValueData.Value);
+            return currentToxicity + toxicityAmount >= 0;
         }
         public override IEnumerator ApplyEffect(CardEffectState cardEffectState, CardEffectParams cardEffectParams, ICoreGameManagers coreGameManagers, ISystemManagers sysManagers)
         {
-            var saveManager = coreGameManagers.GetSaveManager();
-            if(saveManager.PreviewMode)
-            {
-                yield break;
-            }
             var toxicityAmount = cardEffectState.GetParamInt();
-            var container = Railend.GetContainer();
-            var toxicityManager = container.GetInstance<ToxicityManager>();
-            
-            if (toxicityManager != null)
-            {
-                yield return toxicityManager.RewardToxicity(toxicityAmount);
-            }
-            
+            coreGameManagers.GetCardStatistics().IncrementStat(cardEffectParams.playedCard, TrackedValues.Toxicity, cardEffectState.GetParamInt());
             yield break;
         }
     }

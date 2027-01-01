@@ -12,7 +12,6 @@ namespace PathogensClan_MT2.Plugin
     [HarmonyPatch(typeof(DeckScreen), "CollectCardsForMode")]
     public class PathogensAddChampionCardsToUpgradeList
     {
-        public static readonly ManualLogSource Log = BepInEx.Logging.Logger.CreateLogSource("PathogensAddChampionCardsToUpgradeList");
         public static void Postfix(SaveManager ___saveManager, DeckScreen.Mode ___mode, RelicEffectData ___relicEffectData, object ___cardUpgradesToApply, CardUpgradeMaskData ___cardUpgradeMaskData, List<CardState> __result,
              CardState ___forceExcludeCard, CardType ___cardTypeFilter, bool ___ignoreUpgradeLimit, GrantableRewardData.Source ___rewardSource, RelicManager ___relicManager, bool ___excludeFilteredOutCards, 
              DeckScreen.UpgradeType ___considerUpgradeType)
@@ -22,7 +21,7 @@ namespace PathogensClan_MT2.Plugin
             
             if (___mode == DeckScreen.Mode.ApplyUpgrade || ___mode == DeckScreen.Mode.SpellMergeSelection )
             {
-                Log.LogInfo($"Adding champion cards to upgrade list for mode: {___mode}...");
+                Plugin.Logger.LogDebug($"Adding champion cards to upgrade list for mode: {___mode}...");
 
                 // Get all champion cards in deck
                 List<CardState> championCards = new List<CardState>(___saveManager.GetDeckState());
@@ -33,14 +32,14 @@ namespace PathogensClan_MT2.Plugin
                 // No champion cards in deck, do nothing
                 if (championCards.IsNullOrEmpty())
                 {
-                    Log.LogInfo("No champion cards found.");
+                    Plugin.Logger.LogDebug("No champion cards found.");
                     return;
                 }
 
                 // Filter by relic effect
                 if (___relicEffectData != null && ___mode != DeckScreen.Mode.SpellMergeSelection)
                 {
-                    Log.LogInfo($"Filtering by relic effect data...");
+                    Plugin.Logger.LogDebug($"Filtering by relic effect data...");
                     if (___relicEffectData.GetParamCardType() != CardType.Invalid)
                     {
                         championCards.RemoveAll((CardState c) => c.GetCardType() != ___relicEffectData.GetParamCardType());
@@ -51,7 +50,7 @@ namespace PathogensClan_MT2.Plugin
                         {
                             foreach (CardEffectState cardEffectState in championCards[i].GetEffectStates())
                             {
-                                if (cardEffectState.GetCardEffect() is CardEffectSpawnMonster && !cardEffectState.GetParamCharacterData().GetSubtypes().Contains(___relicEffectData.GetParamCharacterSubtype()))
+                                if (cardEffectState.GetCardEffect() is CardEffectSpawnMonster && !cardEffectState.GetParamCharacterData()!.GetSubtypes().Contains(___relicEffectData.GetParamCharacterSubtype()))
                                 {
                                     championCards.RemoveAt(i);
                                 }
@@ -67,7 +66,7 @@ namespace PathogensClan_MT2.Plugin
                 // No champion cards in deck, do nothing
                 if (championCards.IsNullOrEmpty())
                 {
-                    Log.LogInfo("No champion cards left after checking relic effect data.");
+                    Plugin.Logger.LogDebug("No champion cards left after checking relic effect data.");
                     return;
                 }
 
@@ -81,7 +80,7 @@ namespace PathogensClan_MT2.Plugin
                     {
                         foreach (CardUpgradeData upgradeData in upgradeDatas)
                         {
-                            Log.LogInfo($"Found upgrade data: {upgradeData.Cheat_GetNameEnglish()} ({upgradeData.GetDebugName()}).");
+                            Plugin.Logger.LogDebug($"Found upgrade data: {upgradeData.Cheat_GetNameEnglish()} ({upgradeData.GetDebugName()}).");
                             cardUpgradeMaskDatas.AddRange(upgradeData.GetFilters());
                         }
                     }
@@ -96,10 +95,10 @@ namespace PathogensClan_MT2.Plugin
                 // Log all the collected filters
                 if (!cardUpgradeMaskDatas.IsNullOrEmpty())
                 {
-                    Log.LogInfo($"Found {cardUpgradeMaskDatas.Count} filter(s) to check :");
+                    Plugin.Logger.LogDebug($"Found {cardUpgradeMaskDatas.Count} filter(s) to check :");
                     foreach (CardUpgradeMaskData cardUpgradeMaskData in cardUpgradeMaskDatas)
                     {
-                        Log.LogInfo($"{cardUpgradeMaskData.name}");
+                        Plugin.Logger.LogDebug($"{cardUpgradeMaskData.name}");
                     }
                 }
 
@@ -109,21 +108,21 @@ namespace PathogensClan_MT2.Plugin
                     // Check if card is already in the upgrade list
                     if (__result.Contains(card))
                     {
-                        Log.LogInfo($"Card {card.GetAssetName()} is already in the upgrade list, skipping.");
+                        Plugin.Logger.LogDebug($"Card {card.GetAssetName()} is already in the upgrade list, skipping.");
                         continue;
                     }
 
                     // Check if force exclued
                     if (___forceExcludeCard == card)
                     {
-                        Log.LogInfo($"Card {card.GetAssetName()} is force excluded, skipping.");
+                        Plugin.Logger.LogDebug($"Card {card.GetAssetName()} is force excluded, skipping.");
                         continue;
                     }
 
                     // Check if card matches the card type filter
                     if (___cardTypeFilter != CardType.Invalid && card.GetCardType() != ___cardTypeFilter)
                     {
-                        Log.LogInfo($"Card {card.GetAssetName()} does not match the card type filter {___cardTypeFilter}, skipping.");
+                        Plugin.Logger.LogDebug($"Card {card.GetAssetName()} does not match the card type filter {___cardTypeFilter}, skipping.");
                         continue;
                     }
                     card.CurrentDisabledReason = CardState.UpgradeDisabledReason.NONE;
@@ -145,7 +144,7 @@ namespace PathogensClan_MT2.Plugin
                             }
                             if (visibleUpgradeCount >= maximumUpgradeCount)
                             {
-                                Log.LogInfo($"Card {card.GetAssetName()} has reached the maximum upgrade slots ({visibleUpgradeCount}/{maximumUpgradeCount}).");
+                                Plugin.Logger.LogDebug($"Card {card.GetAssetName()} has reached the maximum upgrade slots ({visibleUpgradeCount}/{maximumUpgradeCount}).");
                                 if (!___excludeFilteredOutCards)
                                 {
                                     card.CurrentDisabledReason = CardState.UpgradeDisabledReason.NoSlots;
@@ -167,7 +166,7 @@ namespace PathogensClan_MT2.Plugin
                     // Validate card for each filter
                     foreach (CardUpgradeMaskData cardUpgradeMaskData in cardUpgradeMaskDatas)
                     {
-                        Log.LogInfo($"Checking upgrade eligibility for card {card.GetAssetName()} with filter {cardUpgradeMaskData.GetName()}.");
+                        Plugin.Logger.LogDebug($"Checking upgrade eligibility for card {card.GetAssetName()} with filter {cardUpgradeMaskData.GetName()}.");
 
                         // Skip specific filters
                         if (cardUpgradeMaskData.GetName() == "OnlyUnitExcludingChamps")
@@ -182,7 +181,7 @@ namespace PathogensClan_MT2.Plugin
 
                         if (!cardUpgradeMaskData.FilterCard<CardState>(card, ___relicManager))
                         {
-                            Log.LogInfo($"Card {card.GetAssetName()} is not eligible for upgrade due to reason: {cardUpgradeMaskData.GetUpgradeDisabledReason()}.");
+                            Plugin.Logger.LogDebug($"Card {card.GetAssetName()} is not eligible for upgrade due to reason: {cardUpgradeMaskData.GetUpgradeDisabledReason()}.");
                             if (___excludeFilteredOutCards)
                             {
                                 addCardToResult = false;

@@ -20,11 +20,11 @@ namespace PathogensClan_MT2.Plugin
 
         public override bool TestEffect(CardEffectState cardEffectState, CardEffectParams cardEffectParams, ICoreGameManagers coreGameManagers)
         {
-        RoomState selectedRoom = cardEffectParams.GetSelectedRoom(coreGameManagers.GetRoomManager());
-		if (selectedRoom == null || selectedRoom.GetIsPyreRoom())
-		{
-			return false;
-		}
+            RoomState? selectedRoom = cardEffectParams.GetSelectedRoom(coreGameManagers.GetRoomManager());
+            if (selectedRoom == null || selectedRoom.GetIsPyreRoom())
+            {
+                return false;
+            }
             int characterSize = cardEffectParams.playedCard?.GetSize() ?? cardEffectState.GetParamCharacterData()?.GetSize() ?? 1;
             return coreGameManagers.GetMonsterManager().GetCanSpawnMonster(cardEffectParams.selectedRoom, cardEffectParams.dropLocation, characterSize, ignoreCapacity: true);
         }
@@ -64,7 +64,6 @@ namespace PathogensClan_MT2.Plugin
                     }
                     yield return roomManager.HandleRoomUnitOrderPossiblyChanged();
                 }
-               
             }
         }
     }
