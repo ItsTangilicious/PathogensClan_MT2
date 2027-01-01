@@ -4,20 +4,6 @@
     {
       "id": "StarterPathogens",
       "type": "collectable",
-      "names": {
-        "english": "Pathogens Starter",
-        "chinese": ""
-      },
-      "descriptions": {
-        "english": ".",
-        "chinese": ""
-      },
-      "lore_tooltips": [
-        {
-          "english": ".",
-          "chinese": ""
-        }
-      ],
       "lore_style": "herzal",
       "relic_effects": [ "@ToxicityForAttack" ],
       "icon": "@StarterPathogensArtifactIcon",
@@ -26,8 +12,6 @@
         {
           "collectable": {
             "class": "@ClassPathogens",
-            "pools": [ ],
-            "rarity": "starter",
             "ignore_for_no_relic_achievement": true
           }
         }
@@ -38,10 +22,27 @@
   "relic_effects": [
     {
       "id": "ToxicityForAttack",
-      "name": "@RelicEffectAdjustAttackByToxicity",
-      "param_card_type": "monster",
-      "param_int": 1,
-      "param_float": 1.0
+      "name": "RelicEffectAddTrigger",
+      "source_team": "monsters",
+      "param_bool": true,
+      "triggers": [ "@ToxicityOnSummon" ]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "ToxicityOnSummon",
+      "trigger": "on_unscaled_spawn",
+      "hide_visual_and_ignore_silence": true,
+      "suppress_notifications": true,
+      "effects": [ "@BuffAttackByToxicity" ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "BuffAttackByToxicity",
+      "name": "@CardEffectAdjustAttackByToxicity",
+      "target_mode": "self",
+      "target_team": "monsters"
     }
   ],
   "sprites": [

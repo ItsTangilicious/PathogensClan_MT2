@@ -110,11 +110,7 @@
           "portrait": "@CarrierChampionAPortraitB"
         }
       ],
-      "starter_relics": [
-        {
-          "id": "@StarterPathogens"
-        }
-      ]
+      "starter_relics": ["@StarterPathogens"]
     }
   ],
   "game_objects": [

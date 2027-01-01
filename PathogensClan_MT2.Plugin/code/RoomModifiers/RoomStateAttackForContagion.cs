@@ -9,15 +9,17 @@ using TrainworksReloaded.Core.Interfaces;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using ShinyShoe;
+using Conductor;
+using TrainworksReloaded.Base.Extensions;
+using TrainworksReloaded.Base;
 
 //modifed from my MT1 version
-    internal class RoomStateAttackForContagion : RoomStateModifierBase, IRoomStateDamageModifier, IRoomStateModifier, ILocalizationParamInt, ILocalizationParameterContext
+internal class RoomStateAttackForContagion : RoomStateModifierBase, IRoomStateDamageModifier, IRoomStateModifier, ILocalizationParamInt, ILocalizationParameterContext
     {
         private int contagionPerDamagePoint;
         //protected SaveManager saveManager;       
         private List<CharacterState> charsInTargetRoom = new List<CharacterState>();
-        public int currentContagion;
-        
+
 
         public override void Initialize(RoomModifierData roomModifierData, SaveManager saveManager)
         {
@@ -54,21 +56,19 @@ using ShinyShoe;
                 {
                     charsInTargetRoom.Clear();
                     //coreGameManagers.GetHeroManager().AddCharactersInRoomToList(charsInTargetRoom, roomOwner.GetRoomIndex());
-                    roomOwner.AddCharactersToList(charsInTargetRoom, Team.Type.Heroes | Team.Type.Monsters);                    
-                    int num = 0;                    
+                    roomOwner.AddCharactersToList(charsInTargetRoom, Team.Type.Heroes | Team.Type.Monsters);
+                    int num = 0;
                     {
                         foreach (CharacterState item in charsInTargetRoom)
-                        {                            
-                            int currentContagionStacks = item.GetStatusEffectStacks("PathogensClan_MT2.Plugin_contagion");
+                        {
+                            int currentContagionStacks = item.GetStatusEffectStacks("pathogensclan_mt2.plugin_contagion");
                             num += currentContagionStacks;
                         }
                         return num * contagionPerDamagePoint;
-                    }                   
+                    }
                     
                 }
             }
-                
-            
             return 0;
         }
     }
