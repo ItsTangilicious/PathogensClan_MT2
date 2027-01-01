@@ -14,7 +14,7 @@ permissions:
 env:
   base_version: '0.1.0'
   mod_namespace: 'PathogensClan_MT2'
-  mod_name: 'PathogensClan_MT2'
+  mod_name: 'Pathogens_Clan'
   release_name: 'PathogensClan_MT2.Plugin'
 
 jobs:
