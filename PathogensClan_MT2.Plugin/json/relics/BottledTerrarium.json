@@ -12,6 +12,9 @@
         "english": "Every 2 units you summon this battle, all cards gain +[effect0.power] [magicpower] for the rest of this battle.",
         "chinese": ""
       },
+       "relic_activated_texts": {
+        "english": "+{0} [magicpower]"    
+      },
       "lore_tooltips": [
         {
           "english": ".",

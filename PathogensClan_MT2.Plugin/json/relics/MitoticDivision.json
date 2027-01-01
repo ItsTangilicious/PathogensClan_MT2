@@ -12,6 +12,9 @@
         "english": "When you summon your first unit each turn, add a 0[ember] <b>Virion</b> spell with [ephemeral] to your hand.",
         "chinese": ""
       },
+      "relic_activated_texts": {
+        "english": "Virion"    
+      },
       "lore_tooltips": [
         {
           "english": ".",

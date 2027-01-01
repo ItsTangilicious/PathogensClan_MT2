@@ -13,6 +13,14 @@
         "english": "Apply [armor] [effect0.status0.power] and [rage] [effect1.status0.power] to friendly units. Add a <b>Herd Immunity</b> to your discard.",
         "chinese": ""
       },
+      "shared_mastery_cards": [
+        "@BroadImmunityCard",
+        "@EvolvingResistanceCard",
+        "@HerdImmunityCard",
+        
+        "@TargetedImmunityCard",
+        "@TargetedResistanceCard"
+      ],
       "rarity": "rare",
       "targets_room": true,
       "targetless": true,

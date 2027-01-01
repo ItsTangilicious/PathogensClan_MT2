@@ -13,6 +13,9 @@
         "english": "Summon 1 Recombinant Virus.",
         "chinese": ""
       },
+       "shared_mastery_cards": [       
+        "@SpawnRecombinantVirus"
+      ],
       "rarity": "common",
       "targets_room": true,
       "initial_keyboard_target": "front_friendly",

@@ -13,6 +13,14 @@
         "english": "Apply [armor] [effect0.status0.power] to friendly units.",
         "chinese": ""
       },
+      "shared_mastery_cards": [
+        "@BroadImmunityCard",
+        "@EvolvingResistanceCard",
+        "@HerdImmunityCard",
+        "@HerdResistanceCard",
+        
+        "@TargetedResistanceCard"
+      ],
       "rarity": "rare",
       "targets_room": true,
       "targetless": true,

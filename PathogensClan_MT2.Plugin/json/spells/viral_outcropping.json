@@ -56,7 +56,7 @@
         "@ToxicityTooltip"
       ],
       "target_mode": "room",
-      "param_int": -1,
+      "param_int": -2,
       "should_test": true,
       "should_fail_to_cast_if_test_fails": false,
       "should_cancel_subsequent_effects_if_test_fails": true

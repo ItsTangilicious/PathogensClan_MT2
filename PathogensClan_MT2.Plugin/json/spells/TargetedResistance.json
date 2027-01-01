@@ -13,6 +13,13 @@
         "english": "Apply [armor] [effect0.status0.power] to friendly units. Add a <b>Broad Immunity</b> to your discard.",
         "chinese": ""
       },
+      "shared_mastery_cards": [
+        "@BroadImmunityCard",
+        "@EvolvingResistanceCard",
+        "@HerdImmunityCard",
+        "@HerdResistanceCard",
+        "@TargetedImmunityCard"
+      ],
       "rarity": "rare",
       "targets_room": true,
       "targetless": true,

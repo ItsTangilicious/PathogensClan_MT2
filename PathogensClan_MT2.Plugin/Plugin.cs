@@ -128,7 +128,7 @@ namespace PathogensClan_MT2.Plugin
                 ctx =>
                 {
                     TrackedValues.Toxicity = ctx.GetTrackedValueTypeEnum("Toxicity");
-                    const int MaximumToxicity = 10;
+                    const int MaximumToxicity = 18;
                     var myClan = ctx.GetClan("ClassPathogens");
                     var handler = new PlayerResource(MaximumToxicity, "Toxicity", myClan);
                     TrackedValues.Toxicity.SetTrackedValueHandler(handler);

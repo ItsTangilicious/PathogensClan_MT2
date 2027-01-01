@@ -12,6 +12,9 @@
         "english": "After [deployphase], when you summon your second unit each turn, draw 1 and gain +1[ember].",
         "chinese": ""
       },
+      "relic_activated_texts": {
+        "english": "Draw! +[ember]"    
+      },
       "lore_tooltips": [
         {
           "english": ".",

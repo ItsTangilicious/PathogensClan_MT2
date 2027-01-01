@@ -13,6 +13,14 @@
         "english": "Apply [armor] [effect0.status0.power], [rage] [effect1.status0.power], and [lifesteal] [effect2.status0.power] to friendly units.",
         "chinese": ""
       },
+      "shared_mastery_cards": [
+        "@BroadImmunityCard",
+        "@EvolvingResistanceCard",
+        
+        "@HerdResistanceCard",
+        "@TargetedImmunityCard",
+        "@TargetedResistanceCard"
+      ],
       "rarity": "rare",
       "targets_room": true,
       "targetless": true,

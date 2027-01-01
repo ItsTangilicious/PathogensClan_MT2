@@ -10,6 +10,9 @@
       "descriptions": {
         "english": "Every 2 units you summon this battle, gain [effect0.power][coin]."
       },
+      "relic_activated_texts": {
+        "english": "+5[coin]"    
+      },
       "lore_style": "herzal",
       "relic_effects": [ "@GrantGold" ],
       "icon": "@GrantReapplicationIcon",
