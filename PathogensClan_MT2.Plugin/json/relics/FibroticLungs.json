@@ -40,7 +40,7 @@
       "param_status_effects": [
         {
           "status": "debuff",
-          "count": 3
+          "count": 2
         }
       ],
       "source_team": "heroes" 
