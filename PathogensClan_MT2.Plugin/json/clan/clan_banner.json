@@ -8,12 +8,11 @@
       "minimap_icon": "@ClanBannerMinimapIcon",
       "prefab": "@BasicClanMapIcon",
       "titles": {
-        "english": "Basic Banner",
-        "chinese": "示例战旗"
+        "english": "Pathogens Banner"
       },
       "descriptions": {
-        "english": "Gain a Basic Unit",
-        "chinese": "获得一个示例单位。"
+        "english": "Gain a Pathogens Unit",
+        "chinese": "."
       },
       "pools": [
         "RandomChosenMainClassUnit",
