@@ -24,7 +24,8 @@ As with all modded clans, the load time will increase. Please be patient, thank 
 I am still trying to improve the balance of the clan, so view the Change Notes to find the most recent updates!
 
 ## Known Issues
-* If the you have 7 units in a room and Replicate triggers on your backmost unit, it won't spawn a copy.
+* If the you have 7 units in a room and Replicate triggers on your backmost unit, it won't spawn a copy. (Will be fixed by future Conductor mod update.)
+* Two units dying with Replicate at the same time results in units spawning out of order. (Will be fixed by future Conductor mod update.)
 
 ## Art
 Nearly all art assets were made using art assets already found within Monster Train and Monster Train 2. No AI art was used in this mod.
